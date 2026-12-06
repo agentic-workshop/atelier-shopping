@@ -54,6 +54,7 @@ const mime = {
   '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.ico': 'image/x-icon',
   '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 async function getAsset(path) {

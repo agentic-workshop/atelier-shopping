@@ -25,6 +25,11 @@ html.material-kit {
   --heading: var(--mk-title-font);
   --serif: var(--mk-title-font);
   --font-display: var(--mk-title-font);
+  --body: var(--mk-ui-font);
+  --text: var(--mk-ui-font);
+  --ui: var(--mk-ui-font);
+  --font-ui: var(--mk-ui-font);
+  --font-body: var(--mk-reading-font);
   --fit-divider: color-mix(in srgb, var(--mk-border), var(--mk-surface) 52%);
 }
 
@@ -86,6 +91,8 @@ html.material-kit[data-fit-desk="research"] {
   font-family: var(--mk-title-font);
   font-size: clamp(1.15rem, 5vw, 1.75rem);
   font-weight: var(--mk-title-weight);
+  letter-spacing: var(--mk-title-tracking);
+  line-height: 1.14;
   background: var(--mk-surface);
   box-shadow: 4px 0 8px 3px var(--mk-surface);
 }
@@ -93,6 +100,15 @@ html.material-kit[data-fit-desk="research"] {
 .material-kit :is(h1, h2, h3, .tile-name, .item-name, .dossier-name, .row-title) {
   font-family: var(--mk-title-font);
   font-weight: var(--mk-title-weight);
+  letter-spacing: var(--mk-title-tracking);
+}
+.material-kit :is(.reading, .instruction dd) { font-family: var(--mk-reading-font); }
+.material-kit :is(.segments span, .story-position, .position, .queue-time, .source-date, .item-meta) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.material-kit :is(.read-state, .queue-time, .story-position, .source-date, .position) {
+  font-size: .8125rem;
+  line-height: 1.35;
 }
 .material-kit .mk-header .mark {
   border: 1px solid var(--mk-border);

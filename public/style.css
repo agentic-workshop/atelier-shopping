@@ -146,7 +146,7 @@ h1, h2 { letter-spacing: -.052em; line-height: 1.03; }
   color: var(--dim);
 }
 
-#list-tiles { margin-bottom: clamp(20px, 7vw, 34px); }
+#list-tiles { margin-bottom: clamp(14px, 4vw, 24px); }
 #list-tiles:empty { display: none; }
 
 .rail {
@@ -158,7 +158,7 @@ h1, h2 { letter-spacing: -.052em; line-height: 1.03; }
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
   scroll-padding-inline-start: var(--gutter);
-  padding: 4px var(--gutter) 5px;
+  padding: 7px var(--gutter);
 }
 
 .rail::-webkit-scrollbar { display: none; }
@@ -234,7 +234,7 @@ h1, h2 { letter-spacing: -.052em; line-height: 1.03; }
   gap: 8px;
   min-height: 48px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   padding-bottom: 11px;
 }
 
@@ -278,7 +278,7 @@ h1, h2 { letter-spacing: -.052em; line-height: 1.03; }
 
 .item-list {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -445,8 +445,9 @@ h1, h2 { letter-spacing: -.052em; line-height: 1.03; }
   max-width: none;
   max-height: min(95dvh, 850px);
   margin: 0 auto;
-  padding: 13px var(--gutter) calc(22px + env(safe-area-inset-bottom));
+  padding: 0 var(--gutter) calc(22px + env(safe-area-inset-bottom));
   overflow: auto;
+  scroll-padding-block: 8px;
   overscroll-behavior: contain;
   border: 0;
   border-radius: 23px 23px 0 0;
@@ -458,16 +459,28 @@ h1, h2 { letter-spacing: -.052em; line-height: 1.03; }
 .sheet::backdrop { background: #241c2c59; }
 
 .sheet-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
+  padding-block: 16px 3px;
+  background: inherit;
 }
 
 .sheet-header h2 {
   font-size: clamp(28px, 8vw, 41px);
   overflow-wrap: anywhere;
+}
+
+.sheet-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 3px;
 }
 
 .sheet-error {
@@ -522,7 +535,10 @@ h1, h2 { letter-spacing: -.052em; line-height: 1.03; }
   border-top: 1px solid var(--line);
 }
 
-.comments h3 { font-size: 1.5rem; }
+.comments h3 {
+  font-size: 1.5rem;
+  scroll-margin-block-start: 3.5rem;
+}
 
 .comment-list {
   display: grid;

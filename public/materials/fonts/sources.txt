@@ -1,0 +1,28 @@
+Sommelier material typefaces
+
+Each WOFF2 file is an unmodified upstream variable webfont. Local styles load
+the upright or italic file as needed. Each source grants redistribution under
+the SIL Open Font License 1.1. The original notices are included here.
+
+Geist Sans, Geist package 1.9.2 (font version 1.900)
+https://vercel.com/font
+https://github.com/vercel/geist-font/releases/tag/v1.9.2
+https://registry.npmjs.org/geist/-/geist-1.9.2.tgz
+Package files: dist/fonts/geist-sans/Geist-Variable.woff2 and Geist-Italic[wght].woff2
+License: geist-ofl.txt
+3626eba547294501c8a4d662c7d9ea3b49734409a4c5a1ccf12fa86429b1687e  geist-variable.woff2
+01115bfdb15e9aacfe1c950d81544061e0b0d2a5228755ec0b9e9ba3ab2c36a9  geist-italic-variable.woff2
+
+Newsreader, version 1.003
+https://github.com/productiontype/Newsreader/tree/cfcb4f7af0e52c25e8df2a2431814c8e5fe2e155/fonts/variable/woff2
+Source files: Newsreader[opsz,wght].woff2 and Newsreader-Italic[opsz,wght].woff2
+License: newsreader-ofl.txt
+1faa3380ac0e87e057b180e03fd94bd708a612afb67d2590677be4508909fae9  newsreader-variable.woff2
+d184d5e6a967ffea109d9f99fa245eccbff221e27f30bfd7d6fdb2940fcc6265  newsreader-italic-variable.woff2
+
+Source Sans 3, version 3.052
+https://github.com/adobe-fonts/source-sans/tree/ed1808970eb3c7301c9a523bee26473ba0bb62fa/WOFF2/VF
+Source files: SourceSans3VF-Upright.ttf.woff2 and SourceSans3VF-Italic.ttf.woff2
+License: source-sans-3-ofl.txt
+5f16566f7a40d39b339ad26be151fa5a1ab1f0c2574c7a2e619765584a1acbd8  source-sans-3-variable.woff2
+b4959abc0569392f87c6c6ac612f90e3fe0104d283724189b7d8b6f61af347d3  source-sans-3-italic-variable.woff2

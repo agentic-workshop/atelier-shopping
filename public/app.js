@@ -35,6 +35,9 @@ let desk;
 let model = null;
 let pending = false;
 let messageTimer;
+let editorTrigger;
+
+const editorActions = new Set(["add", "new-item", "new-container", "edit-item", "edit-container", "reset"]);
 
 function escape(value = "") {
   const element = document.createElement("span");
@@ -197,10 +200,26 @@ function renderView(entry) {
   </section>` : "");
 }
 
+function focusReference(control) {
+  return {
+    action: control.dataset.action,
+    id: control.dataset.id,
+    isItemMenu: control.classList.contains("item-menu"),
+  };
+}
+
+function findControl(reference) {
+  if (!reference) return null;
+  return [...document.querySelectorAll(".shell button[data-action]:not([disabled])")].find((control) =>
+    control.dataset.action === reference.action && control.dataset.id === reference.id
+    && control.classList.contains("item-menu") === reference.isItemMenu
+  );
+}
+
 function render() {
   const focused = document.activeElement;
   const focusKey = focused?.dataset.action && (tiles.contains(focused) || view.contains(focused))
-    ? [focused.dataset.action, focused.dataset.id, focused.getAttribute("aria-label")] : null;
+    ? focusReference(focused) : null;
   const collection = selections();
   if (!collection.some((entry) => entry.id === selected[activeTab])) {
     selected[activeTab] = collection[0]?.id ?? "";
@@ -211,12 +230,7 @@ function render() {
   }
   renderTiles(collection);
   renderView(current());
-  if (focusKey) {
-    const [action, id, label] = focusKey;
-    [...document.querySelectorAll(`[data-action="${action}"]`)]
-      .find((element) => element.dataset.id === id && element.getAttribute("aria-label") === label)
-      ?.focus({preventScroll: true});
-  }
+  findControl(focusKey)?.focus({preventScroll: true});
 }
 
 function select(id, focus = false) {
@@ -230,17 +244,21 @@ function select(id, focus = false) {
 }
 
 function chooseTab(tab) {
+  if (tab !== activeTab) tell("");
   activeTab = tab;
   render();
 }
 
-function showSheet(title, body) {
+function showSheet(title, body, discussion = false) {
   editor.innerHTML = `<div class="sheet-header"><h2 id="editor-title">${escape(title)}</h2>
-    <button type="button" class="icon-button" data-action="close" aria-label="Close">${icon("close")}</button></div>
+    <div class="sheet-actions">
+      ${discussion ? `<button type="button" class="text-button" data-action="show-comments">${icon("comment")}Comments</button>` : ""}
+      <button type="button" class="icon-button" data-action="close" aria-label="Close">${icon("close")}</button>
+    </div></div>
     <p class="sheet-error" role="alert" hidden></p>${body}`;
   if (!editor.open) editor.showModal();
   editor.scrollTop = 0;
-  editor.querySelector("[autofocus], .sheet-header button")?.focus();
+  editor.querySelector('[autofocus], .sheet-header [data-action="close"]')?.focus();
 }
 
 function openAdd() {
@@ -263,11 +281,11 @@ function openAdd() {
 }
 
 function input(label, name, value, attrs = "") {
-  return `<label class="field"><span>${label}</span><input name="${name}" value="${escape(value)}" ${attrs}></label>`;
+  return `<div class="field"><label for="field-${name}">${label}</label><input id="field-${name}" name="${name}" value="${escape(value)}" ${attrs}></div>`;
 }
 
 function textarea(label, name, value, attrs = "") {
-  return `<label class="field"><span>${label}</span><textarea name="${name}" ${attrs}>${escape(value)}</textarea></label>`;
+  return `<div class="field"><label for="field-${name}">${label}</label><textarea id="field-${name}" name="${name}" ${attrs}>${escape(value)}</textarea></div>`;
 }
 
 function selectField(label, name, value, options, placeholder, attrs = "") {
@@ -307,14 +325,14 @@ function openItem(item) {
       <button type="submit" class="primary wide">Save</button>
     </form>
     ${item ? `<section class="comments" aria-labelledby="comment-title">
-      <h3 id="comment-title">Comments</h3>
+      <h3 id="comment-title" tabindex="-1">Comments</h3>
       <ul id="comments-list" class="comment-list">${commentRows(item)}</ul>
       <form data-form="comment" class="comment-form">
         <label class="visually-hidden" for="comment-input">Write a comment</label>
         <input id="comment-input" name="comment" required maxlength="1200" placeholder="Write a comment">
         <button type="submit" class="primary">Post</button>
       </form>
-    </section><button type="button" class="danger-link" data-action="remove" data-id="${escape(item.id)}">Delete item</button>` : ""}`);
+    </section><button type="button" class="danger-link" data-action="remove" data-id="${escape(item.id)}">Delete item</button>` : ""}`, Boolean(item));
 }
 
 function openContainer(record) {
@@ -484,6 +502,7 @@ document.addEventListener("click", async (event) => {
   if (!button || !desk) return;
   const {action, id, tab} = button.dataset;
   if (pending && action !== "tab" && action !== "select") return;
+  if (!editor.open && editorActions.has(action)) editorTrigger = focusReference(button);
   switch (action) {
     case "tab": chooseTab(tab); break;
     case "select": select(id, true); break;
@@ -492,6 +511,12 @@ document.addEventListener("click", async (event) => {
     case "new-container": openContainer(); break;
     case "edit-item": if (get(id, "item")) openItem(get(id, "item")); break;
     case "edit-container": if (current()?.id === id) openContainer(current()); break;
+    case "show-comments": {
+      const heading = byId("comment-title");
+      heading.focus({preventScroll: true});
+      heading.scrollIntoView({block: "start"});
+      break;
+    }
     case "check": await checkItem(id); break;
     case "reset":
     case "remove": confirmAction(action, id); break;
@@ -506,9 +531,9 @@ editor.addEventListener("cancel", (event) => {
 
 editor.addEventListener("close", () => {
   model = null;
-  if (!document.activeElement || document.activeElement === document.body) {
-    document.querySelector('.item-copy, .tile:not([disabled])')?.focus({preventScroll: true});
-  }
+  const fallback = tiles.querySelector(".tile[aria-pressed='true']") ?? addButton;
+  (findControl(editorTrigger) ?? fallback).focus({preventScroll: true});
+  editorTrigger = undefined;
 });
 
 editor.addEventListener("submit", async (event) => {

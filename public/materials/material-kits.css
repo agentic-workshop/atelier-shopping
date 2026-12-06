@@ -1,3 +1,5 @@
+@import "./typography.css";
+
 /* The palette roles stay opaque on controls so that material detail cannot obscure text. */
 .material-kit {
   --mk-bg: #101215;
@@ -11,8 +13,11 @@
   --mk-highlight: #e8f1f6;
   --mk-glint: #ffffff38;
   --mk-shadow: #00000049;
-  --mk-title-font: ui-sans-serif, system-ui, sans-serif;
+  --mk-ui-font: "Source Sans 3", system-ui, sans-serif;
+  --mk-title-font: var(--mk-ui-font);
+  --mk-reading-font: var(--mk-ui-font);
   --mk-title-weight: 650;
+  --mk-title-tracking: -.016em;
   --mk-frame: 8px;
   --mk-control: 3px;
   --mk-control-line: inset 0 1px var(--mk-glint), 0 1px 2px var(--mk-shadow);
@@ -39,7 +44,8 @@
   border-radius: var(--mk-frame);
   background: var(--mk-bg);
   color: var(--mk-text);
-  font: 1rem/1.45 ui-sans-serif, system-ui, sans-serif;
+  font: 1rem/1.5 var(--mk-ui-font);
+  font-optical-sizing: auto;
   box-shadow: 0 3px 0 var(--mk-shadow), 0 9px 19px #00000018;
 }
 
@@ -79,10 +85,11 @@
   color: var(--mk-text);
   font-family: var(--mk-title-font);
   font-size: 1.2rem;
-  font-size: clamp(1.14rem, 4.8cqi, 1.64rem);
+  font-size: clamp(1.2rem, 4.8cqi, 1.72rem);
   font-weight: var(--mk-title-weight);
-  letter-spacing: -.027em;
-  line-height: 1.12;
+  letter-spacing: var(--mk-title-tracking);
+  line-height: 1.15;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
@@ -146,8 +153,8 @@
   box-shadow: var(--mk-control-line);
 }
 
-.mk-row-label { min-width: 0; font-size: .875rem; overflow-wrap: anywhere; }
-.mk-row-state { color: var(--mk-muted); font-size: .75rem; }
+.mk-row-label { min-width: 0; font-size: .9375rem; overflow-wrap: anywhere; }
+.mk-row-state { color: var(--mk-muted); font-size: .8125rem; font-weight: 550; overflow-wrap: anywhere; }
 
 .mk-signal {
   position: relative;
@@ -225,7 +232,7 @@
 .mk-note {
   flex: 1 1 13rem;
   color: var(--mk-muted);
-  font-size: .77rem;
+  font-size: .875rem;
   line-height: 1.43;
   overflow-wrap: anywhere;
 }
@@ -240,7 +247,7 @@
   background: var(--mk-accent);
   color: var(--mk-accent-text);
   box-shadow: var(--mk-control-line);
-  font: 680 .83rem/1.25 ui-sans-serif, system-ui, sans-serif;
+  font: 650 .9rem/1.3 var(--mk-ui-font);
   overflow-wrap: anywhere;
 }
 
@@ -282,8 +289,9 @@
   --mk-frame: 3px;
   --mk-control: 2px;
   --mk-pin: 2px;
-  --mk-title-font: "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --mk-title-font: "Geist", system-ui, sans-serif;
   --mk-title-weight: 690;
+  --mk-title-tracking: -.033em;
   --mk-header-line: 3px;
   --mk-rail: linear-gradient(var(--mk-bg) 0 1px, var(--mk-highlight) 1px 2px, var(--mk-detail) 2px);
   --mk-texture: repeating-linear-gradient(115deg, #ffffff13 0 1px, #00000013 1px 3px, transparent 3px 5px);
@@ -295,7 +303,6 @@
 .material-kit:is([data-family="optical" i], [data-kit="02"], [data-kit="09"], [data-kit="14"], [data-kit="20"], [data-kit="26"], [data-kit="32"], [data-kit="38"], [data-kit="44"], [data-kit="48"]) {
   --mk-frame: 15px;
   --mk-control: 20px;
-  --mk-title-font: "Trebuchet MS", ui-sans-serif, sans-serif;
   --mk-title-weight: 620;
   --mk-header-line: 3px;
   --mk-rail: linear-gradient(90deg, var(--mk-border), var(--mk-highlight) 38%, var(--mk-detail) 68%, var(--mk-highlight) 85%, var(--mk-border));
@@ -309,8 +316,9 @@
   --mk-frame: 14px 2px 14px 2px;
   --mk-control: 11px 2px;
   --mk-pin: 75% 25% 74% 26%;
-  --mk-title-font: Baskerville, "Iowan Old Style", Georgia, serif;
+  --mk-title-font: "Newsreader", Georgia, serif;
   --mk-title-weight: 580;
+  --mk-title-tracking: -.005em;
   --mk-header-line: 2px;
   --mk-rail: linear-gradient(90deg, var(--mk-bg), var(--mk-detail) 18%, var(--mk-accent) 65%, var(--mk-highlight) 90%, var(--mk-bg));
   --mk-texture: repeating-radial-gradient(ellipse at 25% 119%, #ffffff1c 0 1px, transparent 2px 11px);
@@ -323,8 +331,9 @@
   --mk-frame: 3px 15px 3px 15px;
   --mk-control: 2px 10px;
   --mk-pin: 2px 6px;
-  --mk-title-font: "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --mk-title-font: "Geist", system-ui, sans-serif;
   --mk-title-weight: 635;
+  --mk-title-tracking: -.025em;
   --mk-header-line: 3px;
   --mk-rail: linear-gradient(90deg, var(--mk-detail) 7%, var(--mk-accent) 39%, var(--mk-highlight) 55%, var(--mk-detail) 72%, var(--mk-bg) 98%);
   --mk-texture: linear-gradient(137deg, transparent 45%, #ffffff5b 45.6%, #caf2ff00 47% 51%, #73dddb5e 53%, #f59eb15e 55%, transparent 62%);
@@ -337,8 +346,9 @@
   --mk-frame: 10px;
   --mk-control: 7px;
   --mk-pin: 25%;
-  --mk-title-font: Baskerville, "Iowan Old Style", Georgia, serif;
+  --mk-title-font: "Newsreader", Georgia, serif;
   --mk-title-weight: 600;
+  --mk-title-tracking: -.01em;
   --mk-header-line: 5px;
   --mk-rail: linear-gradient(0deg, transparent 1px, var(--mk-shadow) 1px 2px, transparent 2px 3px, var(--mk-glint) 3px 4px, transparent 4px), repeating-linear-gradient(90deg, var(--mk-highlight) 0 5px, var(--mk-detail) 5px 9px);
   --mk-texture: repeating-linear-gradient(110deg, #ffffff11 0 1px, transparent 1px 4px), repeating-linear-gradient(20deg, #00000028 0 1px, transparent 1px 3px);
@@ -351,8 +361,9 @@
   --mk-frame: 3px 6px 5px 3px;
   --mk-control: 3px;
   --mk-pin: 30%;
-  --mk-title-font: Rockwell, "Roboto Slab", Georgia, serif;
+  --mk-title-font: "Newsreader", Georgia, serif;
   --mk-title-weight: 600;
+  --mk-title-tracking: -.009em;
   --mk-header-line: 4px;
   --mk-rail: linear-gradient(0deg, var(--mk-bg) 25%, var(--mk-border) 25% 50%, var(--mk-detail) 50% 75%, var(--mk-highlight) 75%);
   --mk-texture: repeating-linear-gradient(164deg, #ffffff1a 0 1px, #00000016 2px 3px, transparent 3px 12px);
@@ -451,6 +462,9 @@
   --mk-mark: polygon(4% 19%, 25% 19%, 25% 81%, 4% 81%, 4% 71%, 38% 71%, 38% 19%, 60% 19%, 60% 81%, 38% 81%, 38% 71%, 73% 71%, 73% 19%, 95% 19%, 95% 81%, 73% 81%, 73% 71%, 4% 71%);
   --mk-mark-turn: 37deg;
   --mk-mark-position: 47% 40%;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 665;
+  --mk-title-tracking: -.036em;
 }
 
 .material-kit[data-kit="06"] { /* Mulberry Fold */
@@ -472,6 +486,9 @@
   --mk-mark: polygon(77% 35%, 92% 27%, 99% 46%, 98% 64%, 85% 86%, 64% 99%, 36% 97%, 11% 79%, 3% 56%, 8% 33%, 25% 11%, 48% 3%, 70% 8%, 64% 25%, 44% 21%, 27% 30%, 21% 51%, 27% 71%, 43% 81%, 63% 79%, 81% 66%, 85% 50%);
   --mk-mark-turn: -14deg;
   --mk-pin: 50%;
+  --mk-title-font: var(--mk-ui-font);
+  --mk-title-weight: 630;
+  --mk-title-tracking: -.01em;
 }
 
 .material-kit[data-kit="08"] { /* White Fault */
@@ -483,6 +500,9 @@
   --mk-mark: polygon(4% 88%, 35% 43%, 52% 56%, 74% 14%, 93% 2%, 94% 15%, 83% 25%, 57% 71%, 37% 59%, 11% 94%);
   --mk-signal-mark: circle(36% at 61% 58%);
   --mk-mark-position: 62% -10%;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 670;
+  --mk-title-tracking: -.025em;
 }
 
 .material-kit[data-kit="09"] { /* Mercury Caustic */
@@ -493,6 +513,9 @@
   --mk-profile: ellipse(64% 67% at 78% 42%);
   --mk-mark: polygon(8% 21%, 20% 10%, 49% 41%, 62% 45%, 88% 35%, 97% 53%, 91% 74%, 70% 78%, 56% 63%, 25% 64%, 11% 88%, 1% 79%, 17% 52%, 46% 52%);
   --mk-mark-position: 28% 0%;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 610;
+  --mk-title-tracking: -.024em;
 }
 
 .material-kit[data-kit="10"] { /* Cobalt Window */
@@ -515,6 +538,9 @@
   --mk-mark: inset(24%);
   --mk-mark-position: 40% 10%;
   --mk-pin: 2px;
+  --mk-title-font: var(--mk-ui-font);
+  --mk-title-weight: 700;
+  --mk-title-tracking: -.03em;
 }
 
 .material-kit[data-kit="12"] { /* Parchment Press */
@@ -537,6 +563,10 @@
   --mk-mark: inset(39% 11% round 12px);
   --mk-mark-turn: -15deg;
   --mk-pin: 17px;
+  --mk-title-font: "Newsreader", Georgia, serif;
+  --mk-title-weight: 550;
+  --mk-title-tracking: 0em;
+  --mk-reading-font: var(--mk-title-font);
 }
 
 .material-kit[data-kit="14"] { /* Chalklight Route */
@@ -547,6 +577,9 @@
   --mk-profile: polygon(0 90%, 28% 66%, 50% 66%, 50% 35%, 100% 35%, 100% 89%, 52% 89%, 52% 100%, 0 100%);
   --mk-mark: polygon(4% 79%, 53% 79%, 53% 35%, 73% 35%, 73% 19%, 96% 19%, 96% 54%, 67% 54%, 67% 94%, 4% 94%);
   --mk-mark-position: 44% 5%;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 630;
+  --mk-title-tracking: -.022em;
 }
 
 .material-kit[data-kit="15"] { /* Zircon Index */
@@ -558,6 +591,9 @@
   --mk-mark: polygon(7% 15%, 50% 15%, 78% 48%, 94% 48%, 94% 85%, 62% 85%, 62% 54%, 45% 29%, 7% 29%);
   --mk-mark-turn: -9deg;
   --mk-mark-position: 59% 3%;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 660;
+  --mk-title-tracking: -.031em;
 }
 
 .material-kit[data-kit="16"] { /* Vermilion Hinge */
@@ -568,6 +604,9 @@
   --mk-profile: polygon(0 100%, 30% 39%, 54% 39%, 65% 17%, 100% 17%, 100% 100%);
   --mk-mark: polygon(7% 23%, 39% 23%, 39% 40%, 59% 40%, 59% 23%, 93% 23%, 93% 38%, 72% 38%, 72% 63%, 93% 63%, 93% 78%, 59% 78%, 59% 59%, 39% 59%, 39% 78%, 7% 78%, 7% 63%, 25% 63%, 25% 38%, 7% 38%);
   --mk-mark-size: 2.3rem;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 690;
+  --mk-title-tracking: -.035em;
 }
 
 .material-kit[data-kit="17"] { /* Salt at Low Tide */
@@ -578,6 +617,9 @@
   --mk-texture: repeating-radial-gradient(ellipse at 63% 105%, #ffffff77 0 2px, #675e5e2f 3px 4px, transparent 5px 10px);
   --mk-mark: polygon(6% 68%, 22% 56%, 26% 42%, 34% 46%, 35% 57%, 52% 49%, 57% 29%, 66% 31%, 67% 43%, 82% 38%, 87% 23%, 96% 28%, 94% 49%, 70% 58%, 46% 66%, 10% 81%);
   --mk-mark-position: 43% 9%;
+  --mk-title-font: "Newsreader", Georgia, serif;
+  --mk-title-weight: 540;
+  --mk-title-tracking: -.004em;
 }
 
 .material-kit[data-kit="18"] { /* Saffron Hem */
@@ -589,6 +631,9 @@
   --mk-mark: inset(42% 7% round 2px);
   --mk-mark-turn: -21deg;
   --mk-rail: repeating-linear-gradient(90deg, var(--mk-detail) 0 6px, var(--mk-highlight) 7px 21px, var(--mk-detail) 22px 27px);
+  --mk-title-font: var(--mk-ui-font);
+  --mk-title-weight: 680;
+  --mk-title-tracking: -.026em;
 }
 
 .material-kit[data-kit="19"] { /* Hellebore Shade */
@@ -599,6 +644,10 @@
   --mk-texture: linear-gradient(48deg, #67447150, transparent 34% 65%, #f4ddcf75), repeating-linear-gradient(147deg, #786a6437 0 1px, transparent 1px 5px);
   --mk-mark: polygon(11% 95%, 18% 73%, 62% 49%, 73% 16%, 87% 7%, 89% 18%, 83% 27%, 74% 57%, 52% 73%, 42% 72%, 25% 84%, 21% 95%);
   --mk-mark-position: 51% -14%;
+  --mk-title-font: "Newsreader", Georgia, serif;
+  --mk-title-weight: 600;
+  --mk-title-tracking: -.007em;
+  --mk-reading-font: var(--mk-title-font);
 }
 
 .material-kit[data-kit="20"] { /* Split Periscope */
@@ -610,6 +659,9 @@
   --mk-mark: polygon(7% 24%, 21% 9%, 44% 9%, 56% 23%, 47% 32%, 38% 22%, 27% 22%, 18% 34%, 18% 52%, 29% 64%, 56% 64%, 56% 34%, 94% 34%, 94% 81%, 25% 81%, 7% 64%);
   --mk-mark-position: 57% 5%;
   --mk-control: 6px;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 640;
+  --mk-title-tracking: -.023em;
 }
 
 .material-kit[data-kit="21"] { /* Blue Spiral Cut */
@@ -631,6 +683,9 @@
   --mk-mark: polygon(9% 64%, 19% 71%, 41% 70%, 62% 60%, 79% 45%, 94% 24%, 86% 50%, 69% 69%, 45% 83%, 21% 83%);
   --mk-mark-turn: -10deg;
   --mk-control: 5px 13px;
+  --mk-title-font: var(--mk-ui-font);
+  --mk-title-weight: 620;
+  --mk-title-tracking: -.009em;
 }
 
 .material-kit[data-kit="23"] { /* Nephrite Chamber */
@@ -642,6 +697,9 @@
   --mk-mark: polygon(76% 22%, 93% 33%, 98% 51%, 94% 72%, 77% 88%, 54% 91%, 30% 84%, 15% 67%, 10% 43%, 17% 26%, 23% 45%, 39% 61%, 60% 67%, 77% 59%, 86% 46%, 64% 46%, 64% 33%, 82% 33%);
   --mk-pin: 50%;
   --mk-mark-position: 48% 11%;
+  --mk-title-font: var(--mk-ui-font);
+  --mk-title-weight: 640;
+  --mk-title-tracking: -.01em;
 }
 
 .material-kit[data-kit="24"] { /* Raspberry Seam */
@@ -653,6 +711,9 @@
   --mk-mark: polygon(51% 7%, 92% 52%, 48% 93%, 7% 49%);
   --mk-mark-position: 60% 26%;
   --mk-control: 12px 4px;
+  --mk-title-font: "Newsreader", Georgia, serif;
+  --mk-title-weight: 645;
+  --mk-title-tracking: -.009em;
 }
 
 .material-kit[data-kit="25"] { /* Craspedia Shadow */
@@ -664,6 +725,9 @@
   --mk-mark: polygon(21% 91%, 49% 36%, 46% 20%, 51% 9%, 64% 4%, 76% 7%, 85% 17%, 89% 31%, 84% 42%, 72% 49%, 58% 47%, 29% 96%);
   --mk-mark-position: 40% 2%;
   --mk-mark-turn: 13deg;
+  --mk-title-font: var(--mk-ui-font);
+  --mk-title-weight: 650;
+  --mk-title-tracking: -.011em;
 }
 
 .material-kit[data-kit="26"] { /* Rosewater Focus */
@@ -675,6 +739,10 @@
   --mk-mark: circle(24% at 61% 51%);
   --mk-mark-position: 44% -5%;
   --mk-mark-size: 2.6rem;
+  --mk-title-font: "Newsreader", Georgia, serif;
+  --mk-title-weight: 565;
+  --mk-title-tracking: -.006em;
+  --mk-reading-font: var(--mk-title-font);
 }
 
 .material-kit[data-kit="27"] { /* Copper Membrane */
@@ -686,6 +754,9 @@
   --mk-mark: polygon(5% 44%, 25% 44%, 25% 56%, 5% 56%, 5% 50%, 38% 50%, 38% 38%, 60% 38%, 60% 62%, 38% 62%, 38% 50%, 70% 50%, 70% 29%, 94% 29%, 94% 71%, 70% 71%, 70% 50%, 5% 50%);
   --mk-mark-turn: -17deg;
   --mk-mark-size: 2.6rem;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 660;
+  --mk-title-tracking: -.024em;
 }
 
 .material-kit[data-kit="28"] { /* Citron Deflection */
@@ -706,6 +777,10 @@
   --mk-profile: polygon(0 93%, 46% 13%, 51% 22%, 63% 6%, 100% 4%, 100% 100%);
   --mk-mark: polygon(2% 81%, 37% 55%, 35% 42%, 41% 28%, 54% 20%, 67% 23%, 76% 30%, 91% 18%, 98% 26%, 81% 40%, 82% 54%, 75% 69%, 59% 76%, 44% 72%, 44% 67%, 9% 94%);
   --mk-mark-position: 47% 6%;
+  --mk-title-font: "Newsreader", Georgia, serif;
+  --mk-title-weight: 635;
+  --mk-title-tracking: -.012em;
+  --mk-reading-font: var(--mk-title-font);
 }
 
 .material-kit[data-kit="30"] { /* Juniper Saddle Stitch */
@@ -717,6 +792,9 @@
   --mk-mark: polygon(8% 14%, 20% 15%, 23% 36%, 13% 37%, 13% 31%, 27% 48%, 37% 42%, 49% 62%, 39% 71%, 35% 65%, 56% 73%, 61% 64%, 86% 67%, 86% 78%, 58% 77%, 56% 73%, 35% 65%, 13% 31%);
   --mk-rail: repeating-linear-gradient(143deg, var(--mk-highlight) 0 4px, var(--mk-detail) 4px 10px);
   --mk-pin: 50% 50% 20% 20%;
+  --mk-title-font: var(--mk-ui-font);
+  --mk-title-weight: 670;
+  --mk-title-tracking: -.014em;
 }
 
 .material-kit[data-kit="31"] { /* Calla Curve */
@@ -728,6 +806,10 @@
   --mk-mark: polygon(8% 88%, 12% 64%, 23% 45%, 40% 29%, 68% 21%, 80% 13%, 95% 18%, 91% 37%, 77% 46%, 62% 38%, 44% 48%, 27% 67%, 20% 91%);
   --mk-mark-turn: 16deg;
   --mk-mark-position: 50% 6%;
+  --mk-title-font: "Newsreader", Georgia, serif;
+  --mk-title-weight: 610;
+  --mk-title-tracking: -.006em;
+  --mk-reading-font: var(--mk-title-font);
 }
 
 .material-kit[data-kit="32"] { /* Polar Slip */
@@ -739,6 +821,9 @@
   --mk-mark: polygon(4% 31%, 96% 31%, 96% 67%, 4% 67%, 4% 57%, 35% 57%, 35% 41%, 16% 41%, 16% 57%, 35% 57%, 35% 41%, 84% 41%, 84% 57%, 35% 57%, 4% 57%);
   --mk-mark-turn: -15deg;
   --mk-control: 4px;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 610;
+  --mk-title-tracking: -.018em;
 }
 
 .material-kit[data-kit="33"] { /* Oxide Vent */
@@ -750,6 +835,9 @@
   --mk-mark: inset(30% 12% round 999px);
   --mk-mark-turn: 12deg;
   --mk-pin: 32%;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 705;
+  --mk-title-tracking: -.034em;
 }
 
 .material-kit[data-kit="34"] { /* Violet Echo */
@@ -761,6 +849,9 @@
   --mk-mark: polygon(82% 64%, 95% 59%, 92% 78%, 81% 89%, 60% 97%, 33% 94%, 13% 79%, 4% 57%, 8% 33%, 24% 14%, 46% 7%, 64% 10%, 61% 24%, 43% 23%, 28% 35%, 22% 52%, 26% 70%, 40% 78%, 57% 82%, 73% 78%);
   --mk-mark-turn: 19deg;
   --mk-mark-position: 39% 0%;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 660;
+  --mk-title-tracking: -.024em;
 }
 
 .material-kit[data-kit="35"] { /* Red Dune Section */
@@ -771,6 +862,9 @@
   --mk-profile: polygon(0 100%, 26% 57%, 49% 41%, 64% 35%, 100% 22%, 100% 100%);
   --mk-mark: polygon(3% 67%, 27% 54%, 45% 49%, 48% 36%, 63% 25%, 77% 24%, 87% 35%, 97% 32%, 97% 49%, 84% 54%, 79% 65%, 63% 71%, 49% 65%, 30% 72%, 8% 84%);
   --mk-mark-position: 45% 19%;
+  --mk-title-font: "Newsreader", Georgia, serif;
+  --mk-title-weight: 625;
+  --mk-title-tracking: -.011em;
 }
 
 .material-kit[data-kit="36"] { /* Ecru Tension */
@@ -782,6 +876,9 @@
   --mk-mark: polygon(4% 46%, 58% 46%, 60% 38%, 69% 34%, 78% 39%, 79% 46%, 96% 46%, 96% 60%, 78% 60%, 76% 67%, 66% 68%, 59% 62%, 58% 60%, 4% 60%);
   --mk-mark-turn: 1deg;
   --mk-control: 3px;
+  --mk-title-font: "Newsreader", Georgia, serif;
+  --mk-title-weight: 570;
+  --mk-title-tracking: -.002em;
 }
 
 .material-kit[data-kit="37"] { /* Poppy Shadow Line */
@@ -793,6 +890,9 @@
   --mk-mark: polygon(74% 14%, 87% 22%, 79% 31%, 62% 23%, 40% 23%, 23% 40%, 21% 61%, 30% 74%, 54% 79%, 70% 72%, 69% 56%, 95% 55%, 96% 66%, 83% 66%, 85% 81%, 59% 95%, 31% 91%, 11% 77%, 4% 54%, 10% 33%, 31% 13%, 55% 8%);
   --mk-mark-position: 40% 4%;
   --mk-pin: 30%;
+  --mk-title-font: var(--mk-ui-font);
+  --mk-title-weight: 640;
+  --mk-title-tracking: -.011em;
 }
 
 .material-kit[data-kit="38"] { /* Honey Diffusion */
@@ -804,6 +904,9 @@
   --mk-mark: polygon(9% 68%, 34% 55%, 71% 14%, 87% 21%, 48% 67%, 26% 88%, 9% 88%, 20% 79%, 37% 71%, 31% 67%, 14% 78%);
   --mk-mark-position: 47% 13%;
   --mk-control: 9px 23px;
+  --mk-title-font: var(--mk-ui-font);
+  --mk-title-weight: 650;
+  --mk-title-tracking: -.012em;
 }
 
 .material-kit[data-kit="39"] { /* Ivory Lattice */
@@ -814,6 +917,9 @@
   --mk-profile: polygon(0 0, 54% 0, 54% 18%, 84% 18%, 84% 40%, 100% 40%, 100% 100%, 27% 100%, 27% 67%, 0 67%);
   --mk-mark: polygon(8% 8%, 92% 8%, 92% 92%, 8% 92%, 8% 78%, 23% 78%, 23% 23%, 45% 23%, 45% 77%, 58% 77%, 58% 23%, 77% 23%, 77% 77%, 23% 77%, 8% 77%);
   --mk-mark-turn: 0deg;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 670;
+  --mk-title-tracking: -.028em;
 }
 
 .material-kit[data-kit="40"] { /* Lagoon Contrast */
@@ -825,6 +931,9 @@
   --mk-mark: polygon(81% 15%, 99% 39%, 98% 60%, 90% 77%, 74% 92%, 54% 97%, 33% 91%, 15% 80%, 7% 65%, 6% 45%, 12% 29%);
   --mk-mark-size: 2.35rem;
   --mk-mark-turn: -26deg;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 720;
+  --mk-title-tracking: -.033em;
 }
 
 .material-kit[data-kit="41"] { /* Feldspar Plane */
@@ -836,6 +945,9 @@
   --mk-mark: circle(21% at 62% 61%);
   --mk-mark-position: 36% 9%;
   --mk-control: 6px 2px;
+  --mk-title-font: "Newsreader", Georgia, serif;
+  --mk-title-weight: 565;
+  --mk-title-tracking: -.003em;
 }
 
 .material-kit[data-kit="42"] { /* Lilac Pincord */
@@ -847,6 +959,9 @@
   --mk-mark: polygon(7% 29%, 18% 29%, 18% 71%, 7% 71%, 7% 62%, 31% 62%, 31% 25%, 48% 25%, 48% 75%, 31% 75%, 31% 62%, 61% 62%, 61% 21%, 94% 21%, 94% 79%, 61% 79%, 61% 62%, 7% 62%);
   --mk-mark-turn: 11deg;
   --mk-control: 12px;
+  --mk-title-font: var(--mk-ui-font);
+  --mk-title-weight: 610;
+  --mk-title-tracking: -.009em;
 }
 
 .material-kit[data-kit="43"] { /* Anthurium Lacquer */
@@ -857,6 +972,10 @@
   --mk-texture: radial-gradient(ellipse at 70% 101%, #ffffff60 25%, #f2a48c84 34%, #26121c00 42%), linear-gradient(139deg, transparent 53%, #fbbeb965 59%, transparent 62%);
   --mk-mark: polygon(6% 91%, 15% 56%, 34% 29%, 66% 9%, 92% 13%, 98% 27%, 74% 25%, 54% 37%, 40% 54%, 64% 54%, 64% 73%, 36% 73%, 22% 95%);
   --mk-mark-position: 45% 13%;
+  --mk-title-font: "Newsreader", Georgia, serif;
+  --mk-title-weight: 640;
+  --mk-title-tracking: -.008em;
+  --mk-reading-font: var(--mk-title-font);
 }
 
 .material-kit[data-kit="44"] { /* Fresnel Crescent */
@@ -868,6 +987,9 @@
   --mk-mark: polygon(7% 82%, 18% 43%, 34% 24%, 56% 12%, 79% 10%, 88% 21%, 69% 26%, 48% 33%, 34% 49%, 20% 73%, 30% 73%, 30% 95%, 7% 95%);
   --mk-mark-turn: 21deg;
   --mk-pin: 4px;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 610;
+  --mk-title-tracking: -.021em;
 }
 
 .material-kit[data-kit="45"] { /* Sintered Tide */
@@ -878,6 +1000,9 @@
   --mk-profile: polygon(0 0, 100% 0, 100% 100%, 44% 100%, 44% 91%, 28% 91%, 28% 76%, 9% 76%);
   --mk-mark: polygon(3% 32%, 26% 32%, 26% 69%, 3% 69%, 3% 57%, 37% 57%, 37% 13%, 62% 13%, 62% 86%, 37% 86%, 37% 57%, 73% 57%, 73% 32%, 96% 32%, 96% 69%, 73% 69%, 73% 57%, 3% 57%);
   --mk-mark-position: 47% 5%;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 700;
+  --mk-title-tracking: -.036em;
 }
 
 .material-kit[data-kit="46"] { /* Ruby Crossover */
@@ -889,6 +1014,9 @@
   --mk-mark: polygon(8% 26%, 25% 13%, 51% 39%, 71% 14%, 92% 22%, 65% 53%, 93% 79%, 74% 91%, 52% 66%, 30% 90%, 11% 75%, 37% 53%);
   --mk-mark-position: 42% 17%;
   --mk-mark-turn: -9deg;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 715;
+  --mk-title-tracking: -.031em;
 }
 
 .material-kit[data-kit="47"] { /* Hyacinth Blue Hour */
@@ -900,6 +1028,9 @@
   --mk-mark: polygon(4% 43%, 26% 43%, 24% 30%, 30% 18%, 49% 15%, 59% 26%, 60% 40%, 77% 34%, 91% 41%, 96% 54%, 91% 67%, 75% 73%, 61% 66%, 59% 56%, 43% 56%, 38% 75%, 19% 84%, 7% 73%);
   --mk-mark-position: 46% 7%;
   --mk-pin: 61% 44%;
+  --mk-title-font: var(--mk-ui-font);
+  --mk-title-weight: 625;
+  --mk-title-tracking: -.009em;
 }
 
 .material-kit[data-kit="48"] { /* Moiré Interval */
@@ -912,6 +1043,9 @@
   --mk-mark-position: 44% 5%;
   --mk-control: 4px 18px;
   --mk-pin: 2px;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 620;
+  --mk-title-tracking: -.023em;
 }
 
 .material-kit[data-kit="49"] { /* Field Jig */
@@ -923,6 +1057,9 @@
   --mk-mark: polygon(4% 35%, 14% 26%, 30% 63%, 49% 29%, 69% 56%, 77% 38%, 76% 24%, 87% 15%, 97% 26%, 97% 39%, 87% 49%, 71% 79%, 50% 49%, 30% 89%);
   --mk-mark-position: 41% 14%;
   --mk-pin: 50%;
+  --mk-title-font: "Geist", system-ui, sans-serif;
+  --mk-title-weight: 715;
+  --mk-title-tracking: -.027em;
 }
 
 .material-kit[data-kit="50"] { /* Opal Turn */
@@ -934,5 +1071,143 @@
   --mk-plate: linear-gradient(126deg, var(--mk-surface), var(--mk-bg) 37%, var(--mk-highlight) 53%, var(--mk-detail) 71%, var(--mk-accent));
   --mk-mark: polygon(9% 44%, 19% 29%, 42% 17%, 68% 16%, 85% 27%, 93% 47%, 93% 65%, 81% 81%, 64% 84%, 52% 78%, 45% 63%, 50% 48%, 62% 46%, 68% 55%, 62% 66%, 73% 69%, 81% 58%, 76% 44%, 66% 36%, 46% 30%, 26% 36%, 9% 55%);
   --mk-control: 7px 19px;
-  --mk-title-font: Baskerville, "Iowan Old Style", Georgia, serif;
+  --mk-title-font: "Newsreader", Georgia, serif;
+  --mk-title-weight: 570;
+  --mk-title-tracking: -.008em;
+  --mk-reading-font: var(--mk-title-font);
+}
+
+/* The swatch image runs behind the board. Opaque controls form the working
+   surface, with the original material showing through the intervening space. */
+.material-kit--sample {
+  --mk-artwork-position: 55% 52%;
+  --mk-artwork-crop: 63% 53%;
+  --mk-artwork-angle: 116deg;
+  position: relative;
+}
+
+.material-kit--sample:is([data-family="optical"], [data-family="mineral"]) {
+  --mk-artwork-angle: 104deg;
+}
+
+.material-kit--sample[data-family="botanical"] {
+  --mk-artwork-position: 41% 39%;
+  --mk-artwork-crop: 24% 43%;
+  --mk-artwork-angle: 124deg;
+}
+
+.material-kit--sample[data-family="tailored"] {
+  --mk-artwork-position: 54% 46%;
+  --mk-artwork-crop: 53% 49%;
+  --mk-artwork-angle: 123deg;
+}
+
+.material-kit--sample:is([data-kit="03"], [data-kit="09"], [data-kit="13"], [data-kit="25"], [data-kit="26"], [data-kit="37"], [data-kit="43"]) {
+  --mk-artwork-crop: 19% 42%;
+}
+
+.material-kit--sample:is([data-kit="10"], [data-kit="15"], [data-kit="27"], [data-kit="40"], [data-kit="44"], [data-kit="50"]) {
+  --mk-artwork-crop: 72% 51%;
+}
+
+.material-kit--sample[data-kit="04"] {
+  --mk-artwork-crop: 59% 51%;
+  --mk-artwork-rise: -12%;
+}
+
+.material-kit--sample[data-kit="07"] { --mk-artwork-crop: 80% 43%; }
+
+.mk-artwork {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mk-artwork-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--mk-artwork-crop);
+  transform: translateY(var(--mk-artwork-rise, 0%));
+}
+
+.mk-artwork::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--mk-bg) 14%, color-mix(in srgb, var(--mk-bg) 90%, transparent) 24%, transparent 62%),
+    linear-gradient(var(--mk-artwork-angle), color-mix(in srgb, var(--mk-bg) 90%, transparent) 0%, color-mix(in srgb, var(--mk-bg) 48%, transparent) 27%, transparent 66%);
+}
+
+.material-kit[data-artwork="ready"] > .mk-artwork { visibility: visible; }
+
+.material-kit--sample > .mk-header {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  min-height: 7.75rem;
+}
+
+.material-kit--sample .mk-seam {
+  position: absolute;
+  inset: 0 0 0 53%;
+}
+
+.material-kit[data-artwork="ready"] > .mk-header { background: transparent; }
+
+.material-kit[data-artwork="ready"] > .mk-header::after {
+  inset-inline-end: 29%;
+  mask-image: linear-gradient(90deg, #000 55%, transparent);
+}
+
+.material-kit--sample .mk-title {
+  isolation: isolate;
+  align-self: end;
+  justify-self: start;
+  margin-inline-end: 1rem;
+  padding-block: .55rem .8rem;
+}
+
+/* The close scrim under the heading fades into the original surface. */
+.material-kit[data-artwork="ready"] .mk-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1.35rem -3rem -.55rem -.9rem;
+  background: radial-gradient(ellipse 105% 104% at 0% 78%, var(--mk-bg) 58%, color-mix(in srgb, var(--mk-bg) 74%, transparent) 75%, transparent);
+}
+
+.material-kit[data-artwork="ready"] .mk-seam { display: none; }
+
+.material-kit--sample > .mk-list {
+  margin-inline-end: clamp(1.15rem, 9cqi, 5.5rem);
+}
+
+.material-kit[data-artwork="ready"] > .mk-list { background: transparent; }
+
+.material-kit--sample > .mk-footer {
+  margin-block-start: .32rem;
+  padding-block-start: 1rem;
+  background: linear-gradient(transparent, var(--mk-bg) .75rem);
+  border-radius: var(--mk-frame);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.material-kit--sample .mk-note { margin: 0; }
+
+@container (min-width: 24rem) {
+  .mk-artwork-image { object-position: var(--mk-artwork-position); }
+  .material-kit--sample > .mk-header { min-height: 9rem; }
+  .material-kit--sample > .mk-list { margin-inline-end: clamp(2rem, 17cqi, 7.75rem); }
+}
+
+@media (forced-colors: active) {
+  .mk-artwork { display: none; }
+  .material-kit[data-artwork="ready"] .mk-title::before { display: none; }
 }
