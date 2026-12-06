@@ -1,0 +1,938 @@
+/* The palette roles stay opaque on controls so that material detail cannot obscure text. */
+.material-kit {
+  --mk-bg: #101215;
+  --mk-surface: #22262d;
+  --mk-text: #f2f1f0;
+  --mk-muted: #909294;
+  --mk-accent: #bfcbd4;
+  --mk-accent-text: #14151a;
+  --mk-border: #6f7175;
+  --mk-detail: #4a535f;
+  --mk-highlight: #e8f1f6;
+  --mk-glint: #ffffff38;
+  --mk-shadow: #00000049;
+  --mk-title-font: ui-sans-serif, system-ui, sans-serif;
+  --mk-title-weight: 650;
+  --mk-frame: 8px;
+  --mk-control: 3px;
+  --mk-control-line: inset 0 1px var(--mk-glint), 0 1px 2px var(--mk-shadow);
+  --mk-pressed-line: inset 0 2px 5px var(--mk-shadow), inset 0 -1px var(--mk-glint);
+  --mk-rail: linear-gradient(90deg, var(--mk-border), var(--mk-highlight) 65%, var(--mk-detail));
+  --mk-texture: none;
+  --mk-cast: linear-gradient(155deg, #ffffff32, transparent 31%, #00000035 92%);
+  --mk-plate: linear-gradient(130deg, var(--mk-detail), var(--mk-bg) 62%, var(--mk-border));
+  --mk-profile: polygon(0 16%, 100% 0, 100% 100%, 12% 100%);
+  --mk-mark: circle(34%);
+  --mk-signal-mark: var(--mk-mark);
+  --mk-mark-size: 2.1rem;
+  --mk-mark-position: 24% 52%;
+  --mk-mark-turn: 0deg;
+  --mk-pin: 50%;
+  --mk-header-line: 1px;
+
+  box-sizing: border-box;
+  container-type: inline-size;
+  isolation: isolate;
+  display: grid;
+  min-width: 0;
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-frame);
+  background: var(--mk-bg);
+  color: var(--mk-text);
+  font: 1rem/1.45 ui-sans-serif, system-ui, sans-serif;
+  box-shadow: 0 3px 0 var(--mk-shadow), 0 9px 19px #00000018;
+}
+
+.material-kit *, .material-kit *::before, .material-kit *::after { box-sizing: border-box; }
+
+.mk-header {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(4rem, .9fr);
+  align-items: stretch;
+  min-height: 5.25rem;
+  border-radius: inherit;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  overflow: hidden;
+  background: var(--mk-surface);
+  box-shadow: inset 0 1px var(--mk-glint);
+}
+
+.mk-header::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: var(--mk-header-line);
+  background: var(--mk-rail);
+  pointer-events: none;
+}
+
+.mk-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 1.2rem 0 1.2rem .9rem;
+  align-self: center;
+  color: var(--mk-text);
+  font-family: var(--mk-title-font);
+  font-size: 1.2rem;
+  font-size: clamp(1.14rem, 4.8cqi, 1.64rem);
+  font-weight: var(--mk-title-weight);
+  letter-spacing: -.027em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.mk-seam {
+  position: relative;
+  z-index: 0;
+  min-width: 0;
+  display: grid;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--mk-surface), transparent 40%), var(--mk-texture), var(--mk-plate);
+}
+
+.mk-seam::before {
+  content: "";
+  grid-area: 1 / 1;
+  margin-inline-start: .25rem;
+  clip-path: var(--mk-profile);
+  background: var(--mk-cast), var(--mk-texture), var(--mk-plate);
+  box-shadow: inset 0 1px #ffffff43, inset -2px -2px #00000030;
+}
+
+.mk-seam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(142deg, var(--mk-highlight), var(--mk-accent) 70%);
+  clip-path: var(--mk-mark);
+  width: var(--mk-mark-size);
+  height: var(--mk-mark-size);
+  margin: auto;
+  translate: var(--mk-mark-position);
+  rotate: var(--mk-mark-turn);
+}
+
+.mk-list {
+  display: grid;
+  gap: .35rem;
+  margin: 0;
+  padding: .85rem .75rem 0;
+  min-width: 0;
+  list-style: none;
+}
+
+.mk-row { min-width: 0; }
+
+.mk-row-select {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem;
+  width: 100%;
+  min-height: 44px;
+  padding: .48rem .64rem;
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-control);
+  background: var(--mk-surface);
+  color: var(--mk-text);
+  font: inherit;
+  text-align: start;
+  box-shadow: var(--mk-control-line);
+}
+
+.mk-row-label { min-width: 0; font-size: .875rem; overflow-wrap: anywhere; }
+.mk-row-state { color: var(--mk-muted); font-size: .75rem; }
+
+.mk-signal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-pin);
+  background: var(--mk-bg);
+  box-shadow: inset 0 1px 2px var(--mk-shadow);
+}
+
+.mk-signal::before {
+  content: "";
+  display: block;
+  width: .68rem;
+  height: .68rem;
+  background: var(--mk-accent);
+  opacity: .4;
+  clip-path: var(--mk-signal-mark);
+  transform: rotate(var(--mk-mark-turn));
+}
+
+.mk-row[data-selected="true"] .mk-row-select, .mk-row-select[aria-pressed="true"] {
+  border-color: var(--mk-accent);
+  box-shadow: inset 3px 0 var(--mk-accent), var(--mk-control-line);
+  font-weight: 650;
+}
+
+.mk-row-select::after {
+  content: "";
+  position: absolute;
+  inset: auto .55rem 2px .55rem;
+  height: 2px;
+  border-radius: 1rem;
+  background: var(--mk-rail);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mk-row[data-selected="true"] .mk-row-select::after, .mk-row-select[aria-pressed="true"]::after {
+  opacity: .82;
+}
+
+.mk-row[data-selected="true"] .mk-signal, .mk-row-select[aria-pressed="true"] .mk-signal {
+  border-color: var(--mk-accent);
+}
+
+.mk-row[data-selected="true"] .mk-signal::before, .mk-row-select[aria-pressed="true"] .mk-signal::before {
+  opacity: 1;
+}
+
+.mk-row[data-completed="true"] .mk-row-state { color: var(--mk-text); }
+.mk-row[data-completed="true"] .mk-signal { background: var(--mk-accent); border-color: var(--mk-accent); }
+.mk-row[data-completed="true"] .mk-signal::before { display: none; }
+.mk-row[data-completed="true"] .mk-signal::after {
+  content: "";
+  width: .37rem;
+  height: .61rem;
+  border: solid var(--mk-accent-text);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(43deg);
+}
+
+.mk-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem .9rem;
+  padding: .8rem .75rem .9rem;
+  min-width: 0;
+}
+
+.mk-note {
+  flex: 1 1 13rem;
+  color: var(--mk-muted);
+  font-size: .77rem;
+  line-height: 1.43;
+  overflow-wrap: anywhere;
+}
+
+.mk-action {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .55rem 1rem;
+  border: 1px solid var(--mk-accent);
+  border-radius: var(--mk-control);
+  background: var(--mk-accent);
+  color: var(--mk-accent-text);
+  box-shadow: var(--mk-control-line);
+  font: 680 .83rem/1.25 ui-sans-serif, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.mk-row-select:focus-visible, .mk-action:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline: 2px solid var(--mk-text);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .mk-row-select:hover { border-color: var(--mk-text); }
+  .mk-action:hover { outline: 1px solid var(--mk-accent); outline-offset: 2px; }
+  .mk-action:focus-visible:hover { outline: 2px solid var(--mk-text); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mk-row-select, .mk-action { transition: border-color .14s ease, box-shadow .14s ease, transform .1s ease; }
+  .mk-signal::before, .mk-row-select::after { transition: opacity .14s ease; }
+  .mk-row-select:active, .mk-action:active { transform: translateY(1px); }
+}
+
+@container (min-width: 24rem) {
+  .mk-header { min-height: 6rem; }
+  .mk-title { padding-inline-start: 1.15rem; }
+  .mk-list, .mk-footer { padding-inline: 1rem; }
+  .mk-row-select { padding-inline: .8rem; }
+}
+
+@media (forced-colors: active) {
+  .material-kit, .mk-row-select, .mk-action, .mk-signal { border: 1px solid ButtonText; }
+  .mk-row-select[aria-pressed="true"] { border: 2px solid Highlight; }
+  .mk-row[data-completed="true"] .mk-signal::after { border-color: ButtonText; }
+  .mk-row-select:focus-visible, .mk-action:focus-visible { outline-color: Highlight; }
+}
+
+/* Reusable constructions establish different material, edge and control behaviour. */
+.material-kit:is([data-family="technical" i], [data-kit="01"], [data-kit="05"], [data-kit="15"], [data-kit="21"], [data-kit="27"], [data-kit="33"], [data-kit="39"], [data-kit="45"], [data-kit="49"]) {
+  --mk-frame: 3px;
+  --mk-control: 2px;
+  --mk-pin: 2px;
+  --mk-title-font: "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --mk-title-weight: 690;
+  --mk-header-line: 3px;
+  --mk-rail: linear-gradient(var(--mk-bg) 0 1px, var(--mk-highlight) 1px 2px, var(--mk-detail) 2px);
+  --mk-texture: repeating-linear-gradient(115deg, #ffffff13 0 1px, #00000013 1px 3px, transparent 3px 5px);
+  --mk-plate: linear-gradient(131deg, var(--mk-bg) 6%, var(--mk-detail) 35%, var(--mk-surface) 36% 57%, var(--mk-detail) 58%, var(--mk-bg) 77%);
+  --mk-profile: polygon(0 60%, 24% 60%, 38% 34%, 58% 34%, 65% 21%, 100% 21%, 100% 100%, 0 100%);
+  --mk-control-line: inset 0 -2px var(--mk-shadow), inset 0 1px var(--mk-glint), 0 1px var(--mk-shadow);
+}
+
+.material-kit:is([data-family="optical" i], [data-kit="02"], [data-kit="09"], [data-kit="14"], [data-kit="20"], [data-kit="26"], [data-kit="32"], [data-kit="38"], [data-kit="44"], [data-kit="48"]) {
+  --mk-frame: 15px;
+  --mk-control: 20px;
+  --mk-title-font: "Trebuchet MS", ui-sans-serif, sans-serif;
+  --mk-title-weight: 620;
+  --mk-header-line: 3px;
+  --mk-rail: linear-gradient(90deg, var(--mk-border), var(--mk-highlight) 38%, var(--mk-detail) 68%, var(--mk-highlight) 85%, var(--mk-border));
+  --mk-texture: radial-gradient(ellipse at 32% 4%, #ffffff57, transparent 53%), repeating-radial-gradient(ellipse at 90% 91%, #ffffff31 0 2px, transparent 2px 11px);
+  --mk-plate: linear-gradient(132deg, var(--mk-bg), var(--mk-highlight) 43%, var(--mk-detail) 75%, var(--mk-surface));
+  --mk-profile: ellipse(75% 58% at 70% 59%);
+  --mk-control-line: inset 0 2px 4px var(--mk-shadow), inset 0 -1px var(--mk-glint);
+}
+
+.material-kit:is([data-family="botanical" i], [data-kit="03"], [data-kit="07"], [data-kit="13"], [data-kit="19"], [data-kit="25"], [data-kit="31"], [data-kit="37"], [data-kit="43"], [data-kit="47"]) {
+  --mk-frame: 14px 2px 14px 2px;
+  --mk-control: 11px 2px;
+  --mk-pin: 75% 25% 74% 26%;
+  --mk-title-font: Baskerville, "Iowan Old Style", Georgia, serif;
+  --mk-title-weight: 580;
+  --mk-header-line: 2px;
+  --mk-rail: linear-gradient(90deg, var(--mk-bg), var(--mk-detail) 18%, var(--mk-accent) 65%, var(--mk-highlight) 90%, var(--mk-bg));
+  --mk-texture: repeating-radial-gradient(ellipse at 25% 119%, #ffffff1c 0 1px, transparent 2px 11px);
+  --mk-plate: conic-gradient(from -130deg at 45% 108%, var(--mk-bg), var(--mk-surface), var(--mk-highlight), var(--mk-detail), var(--mk-surface));
+  --mk-profile: ellipse(68% 75% at 76% 83%);
+  --mk-control-line: inset 0 1px var(--mk-glint), 0 2px 0 var(--mk-shadow);
+}
+
+.material-kit:is([data-family="spectral" i], [data-kit="04"], [data-kit="10"], [data-kit="16"], [data-kit="22"], [data-kit="28"], [data-kit="34"], [data-kit="40"], [data-kit="46"], [data-kit="50"]) {
+  --mk-frame: 3px 15px 3px 15px;
+  --mk-control: 2px 10px;
+  --mk-pin: 2px 6px;
+  --mk-title-font: "Avenir Next", "Segoe UI", ui-sans-serif, sans-serif;
+  --mk-title-weight: 635;
+  --mk-header-line: 3px;
+  --mk-rail: linear-gradient(90deg, var(--mk-detail) 7%, var(--mk-accent) 39%, var(--mk-highlight) 55%, var(--mk-detail) 72%, var(--mk-bg) 98%);
+  --mk-texture: linear-gradient(137deg, transparent 45%, #ffffff5b 45.6%, #caf2ff00 47% 51%, #73dddb5e 53%, #f59eb15e 55%, transparent 62%);
+  --mk-plate: linear-gradient(135deg, var(--mk-bg) 1%, var(--mk-detail) 36%, var(--mk-surface) 42% 51%, var(--mk-highlight) 53%, var(--mk-detail) 61%, var(--mk-bg) 93%);
+  --mk-profile: polygon(0 86%, 43% 4%, 100% 0, 100% 89%, 55% 100%, 21% 78%);
+  --mk-control-line: inset 0 -1px var(--mk-shadow), inset 0 1px var(--mk-glint), 0 2px 0 var(--mk-shadow);
+}
+
+.material-kit:is([data-family="tailored" i], [data-kit="06"], [data-kit="12"], [data-kit="18"], [data-kit="24"], [data-kit="30"], [data-kit="36"], [data-kit="42"]) {
+  --mk-frame: 10px;
+  --mk-control: 7px;
+  --mk-pin: 25%;
+  --mk-title-font: Baskerville, "Iowan Old Style", Georgia, serif;
+  --mk-title-weight: 600;
+  --mk-header-line: 5px;
+  --mk-rail: linear-gradient(0deg, transparent 1px, var(--mk-shadow) 1px 2px, transparent 2px 3px, var(--mk-glint) 3px 4px, transparent 4px), repeating-linear-gradient(90deg, var(--mk-highlight) 0 5px, var(--mk-detail) 5px 9px);
+  --mk-texture: repeating-linear-gradient(110deg, #ffffff11 0 1px, transparent 1px 4px), repeating-linear-gradient(20deg, #00000028 0 1px, transparent 1px 3px);
+  --mk-plate: linear-gradient(155deg, var(--mk-detail), var(--mk-surface) 36%, var(--mk-highlight) 48%, var(--mk-bg) 49% 60%, var(--mk-detail) 72%, var(--mk-surface));
+  --mk-profile: polygon(0 0, 100% 0, 100% 100%, 16% 100%, 26% 62%);
+  --mk-control-line: inset 0 -1px var(--mk-shadow), inset 0 1px var(--mk-glint), 0 1px 0 var(--mk-shadow);
+}
+
+.material-kit:is([data-family="mineral" i], [data-kit="08"], [data-kit="11"], [data-kit="17"], [data-kit="23"], [data-kit="29"], [data-kit="35"], [data-kit="41"]) {
+  --mk-frame: 3px 6px 5px 3px;
+  --mk-control: 3px;
+  --mk-pin: 30%;
+  --mk-title-font: Rockwell, "Roboto Slab", Georgia, serif;
+  --mk-title-weight: 600;
+  --mk-header-line: 4px;
+  --mk-rail: linear-gradient(0deg, var(--mk-bg) 25%, var(--mk-border) 25% 50%, var(--mk-detail) 50% 75%, var(--mk-highlight) 75%);
+  --mk-texture: repeating-linear-gradient(164deg, #ffffff1a 0 1px, #00000016 2px 3px, transparent 3px 12px);
+  --mk-plate: linear-gradient(154deg, var(--mk-detail), var(--mk-surface) 39%, var(--mk-highlight) 40%, var(--mk-bg) 43% 49%, var(--mk-detail) 53% 68%, var(--mk-surface) 69%);
+  --mk-profile: polygon(0 67%, 21% 53%, 38% 10%, 82% 10%, 100% 0, 100% 100%, 10% 100%);
+  --mk-control-line: inset 0 1px var(--mk-glint), 0 3px 0 var(--mk-shadow);
+}
+
+.material-kit:is([data-family="technical" i], [data-kit="01"], [data-kit="05"], [data-kit="15"], [data-kit="21"], [data-kit="27"], [data-kit="33"], [data-kit="39"], [data-kit="45"], [data-kit="49"]) .mk-row-select {
+  background: linear-gradient(90deg, var(--mk-shadow), transparent 1.12rem), var(--mk-surface);
+}
+.material-kit:is([data-family="technical" i], [data-kit="01"], [data-kit="05"], [data-kit="15"], [data-kit="21"], [data-kit="27"], [data-kit="33"], [data-kit="39"], [data-kit="45"], [data-kit="49"]) .mk-action {
+  border-block-end: 3px solid color-mix(in srgb, var(--mk-accent-text) 38%, var(--mk-accent));
+}
+
+.material-kit:is([data-family="optical" i], [data-kit="02"], [data-kit="09"], [data-kit="14"], [data-kit="20"], [data-kit="26"], [data-kit="32"], [data-kit="38"], [data-kit="44"], [data-kit="48"]) .mk-list { gap: .5rem; }
+.material-kit:is([data-family="optical" i], [data-kit="02"], [data-kit="09"], [data-kit="14"], [data-kit="20"], [data-kit="26"], [data-kit="32"], [data-kit="38"], [data-kit="44"], [data-kit="48"]) .mk-row-select {
+  padding-inline: .8rem;
+  background: radial-gradient(ellipse at 3% 52%, var(--mk-glint), transparent .8rem), var(--mk-surface);
+}
+.material-kit:is([data-family="optical" i], [data-kit="02"], [data-kit="09"], [data-kit="14"], [data-kit="20"], [data-kit="26"], [data-kit="32"], [data-kit="38"], [data-kit="44"], [data-kit="48"]) .mk-action {
+  box-shadow: inset 0 -2px 3px var(--mk-shadow), inset 0 2px var(--mk-glint);
+}
+
+.material-kit:is([data-family="botanical" i], [data-kit="03"], [data-kit="07"], [data-kit="13"], [data-kit="19"], [data-kit="25"], [data-kit="31"], [data-kit="37"], [data-kit="43"], [data-kit="47"]) .mk-row-select { grid-template-columns: 1.05rem minmax(0, 1fr) auto; }
+.material-kit:is([data-family="botanical" i], [data-kit="03"], [data-kit="07"], [data-kit="13"], [data-kit="19"], [data-kit="25"], [data-kit="31"], [data-kit="37"], [data-kit="43"], [data-kit="47"]) .mk-action { padding-inline: 1.3rem; }
+
+.material-kit:is([data-family="spectral" i], [data-kit="04"], [data-kit="10"], [data-kit="16"], [data-kit="22"], [data-kit="28"], [data-kit="34"], [data-kit="40"], [data-kit="46"], [data-kit="50"]) .mk-row-select {
+  background: linear-gradient(152deg, var(--mk-glint), transparent 1.25rem) 0 0 / 1.25rem 100% no-repeat, var(--mk-surface);
+}
+.material-kit:is([data-family="spectral" i], [data-kit="04"], [data-kit="10"], [data-kit="16"], [data-kit="22"], [data-kit="28"], [data-kit="34"], [data-kit="40"], [data-kit="46"], [data-kit="50"]) .mk-action {
+  background: linear-gradient(139deg, var(--mk-glint), transparent 1.15rem, transparent 83%, var(--mk-shadow)), var(--mk-accent);
+}
+
+.material-kit:is([data-family="tailored" i], [data-kit="06"], [data-kit="12"], [data-kit="18"], [data-kit="24"], [data-kit="30"], [data-kit="36"], [data-kit="42"]) .mk-list {
+  background: repeating-linear-gradient(105deg, #ffffff0b 0 1px, transparent 2px 5px), var(--mk-bg);
+}
+.material-kit:is([data-family="tailored" i], [data-kit="06"], [data-kit="12"], [data-kit="18"], [data-kit="24"], [data-kit="30"], [data-kit="36"], [data-kit="42"]) .mk-action { border-style: double; border-width: 3px; }
+
+.material-kit:is([data-family="mineral" i], [data-kit="08"], [data-kit="11"], [data-kit="17"], [data-kit="23"], [data-kit="29"], [data-kit="35"], [data-kit="41"]) .mk-list { gap: .51rem; }
+.material-kit:is([data-family="mineral" i], [data-kit="08"], [data-kit="11"], [data-kit="17"], [data-kit="23"], [data-kit="29"], [data-kit="35"], [data-kit="41"]) .mk-row-select {
+  background: linear-gradient(177deg, var(--mk-glint), transparent .32rem), var(--mk-surface);
+}
+.material-kit:is([data-family="mineral" i], [data-kit="08"], [data-kit="11"], [data-kit="17"], [data-kit="23"], [data-kit="29"], [data-kit="35"], [data-kit="41"]) .mk-action { box-shadow: inset 0 1px var(--mk-glint), 0 4px 0 var(--mk-shadow); }
+
+.material-kit .mk-row-select:active, .material-kit .mk-action:active { box-shadow: var(--mk-pressed-line); }
+
+/* Individual finishes use the measured catalogue palette and carry its source motifs into task markers. */
+.material-kit[data-kit="01"] { /* Graphite Passage */
+  --mk-bg: #101215; --mk-surface: #22262D; --mk-text: #F2F1F0; --mk-muted: #909294;
+  --mk-accent: #BFCBD4; --mk-accent-text: #14151A; --mk-border: #6F7175;
+  --mk-detail: #4A535F; --mk-highlight: #E8F1F6;
+  --mk-texture: repeating-linear-gradient(135deg, #ffffff0f 0 2px, transparent 2px 7px), repeating-linear-gradient(45deg, #00000038 0 1px, transparent 1px 6px);
+  --mk-mark: polygon(0 72%, 33% 72%, 33% 46%, 65% 46%, 65% 23%, 100% 23%, 100% 39%, 81% 39%, 81% 62%, 49% 62%, 49% 88%, 0 88%);
+  --mk-signal-mark: circle(37%);
+  --mk-mark-position: 41% 6%;
+}
+
+.material-kit[data-kit="02"] { /* Porcelain Daylight */
+  --mk-bg: #EDE8DE; --mk-surface: #FCF9F2; --mk-text: #1A1C22; --mk-muted: #656567;
+  --mk-accent: #505E69; --mk-accent-text: #FFFFFF; --mk-border: #828282;
+  --mk-detail: #C4BFB7; --mk-highlight: #E3D9C9;
+  --mk-profile: ellipse(72% 49% at 68% 55%);
+  --mk-plate: radial-gradient(ellipse at 69% 62%, var(--mk-bg) 0 21%, var(--mk-detail) 22% 27%, var(--mk-highlight) 31%, var(--mk-surface) 66%);
+  --mk-texture: radial-gradient(ellipse at 45% 8%, #ffffff61, transparent 62%);
+  --mk-mark: polygon(9% 28%, 24% 15%, 78% 15%, 93% 34%, 93% 66%, 78% 85%, 24% 85%, 9% 72%, 9% 55%, 27% 55%, 27% 44%, 9% 44%);
+  --mk-mark-position: 42% 6%;
+}
+
+.material-kit[data-kit="03"] { /* Plum Magnolia */
+  --mk-bg: #200F1A; --mk-surface: #361824; --mk-text: #F7ECEC; --mk-muted: #9C888E;
+  --mk-accent: #E4A8BB; --mk-accent-text: #14151A; --mk-border: #7F6970;
+  --mk-detail: #793752; --mk-highlight: #B36F83;
+  --mk-texture: repeating-radial-gradient(ellipse at 64% 101%, #efb2d231 0 1px, transparent 3px 9px), repeating-radial-gradient(ellipse at 7% 1%, #0000002b 0 1px, transparent 2px 8px);
+  --mk-profile: ellipse(65% 82% at 77% 99%);
+  --mk-mark: polygon(12% 84%, 22% 49%, 37% 24%, 60% 12%, 88% 13%, 88% 37%, 72% 66%, 49% 83%, 20% 90%, 47% 64%, 68% 33%, 44% 45%);
+  --mk-mark-turn: -13deg;
+}
+
+.material-kit[data-kit="04"] { /* Prismatic Offset */
+  --mk-bg: #111E26; --mk-surface: #1E2C36; --mk-text: #EFF1F1; --mk-muted: #8F969B;
+  --mk-accent: #A8CBDD; --mk-accent-text: #14151A; --mk-border: #6D777D;
+  --mk-detail: #5E6C76; --mk-highlight: #D89972;
+  --mk-profile: polygon(0 88%, 45% 11%, 86% 0, 100% 19%, 100% 100%, 31% 100%);
+  --mk-texture: linear-gradient(126deg, transparent 34%, #ffffff64 35%, #56b9f29e 38%, #f3b2abaf 40%, #98e4bd74 42%, transparent 44%);
+  --mk-mark: polygon(6% 79%, 46% 8%, 61% 8%, 22% 79%, 49% 79%, 72% 37%, 88% 37%, 56% 93%, 6% 93%);
+  --mk-mark-position: 49% 5%;
+}
+
+.material-kit[data-kit="05"] { /* Petrol Seam */
+  --mk-bg: #10191E; --mk-surface: #20313A; --mk-text: #F8F1DC; --mk-muted: #979B93;
+  --mk-accent: #EACB47; --mk-accent-text: #14151A; --mk-border: #747C79;
+  --mk-detail: #526773; --mk-highlight: #7B9BAA;
+  --mk-texture: repeating-linear-gradient(144deg, #05090f72 0 4px, #ffffff30 4px 5px, transparent 5px 14px);
+  --mk-profile: polygon(0 81%, 52% 9%, 100% 3%, 100% 84%, 57% 87%, 42% 100%, 0 100%);
+  --mk-mark: polygon(4% 19%, 25% 19%, 25% 81%, 4% 81%, 4% 71%, 38% 71%, 38% 19%, 60% 19%, 60% 81%, 38% 81%, 38% 71%, 73% 71%, 73% 19%, 95% 19%, 95% 81%, 73% 81%, 73% 71%, 4% 71%);
+  --mk-mark-turn: 37deg;
+  --mk-mark-position: 47% 40%;
+}
+
+.material-kit[data-kit="06"] { /* Mulberry Fold */
+  --mk-bg: #260E23; --mk-surface: #401931; --mk-text: #F8EFE6; --mk-muted: #A38D93;
+  --mk-accent: #E9BD91; --mk-accent-text: #14151A; --mk-border: #886C78;
+  --mk-detail: #AB6C80; --mk-highlight: #E3AFBC;
+  --mk-profile: polygon(0 0, 100% 0, 100% 100%, 26% 100%, 61% 42%);
+  --mk-texture: repeating-linear-gradient(109deg, #ffd1c923 0 1px, transparent 1px 4px);
+  --mk-plate: linear-gradient(125deg, var(--mk-bg) 9%, var(--mk-detail) 48%, var(--mk-highlight) 48% 50%, var(--mk-bg) 51%, var(--mk-surface) 79%);
+  --mk-mark: polygon(10% 88%, 56% 8%, 91% 48%, 62% 39%, 35% 88%, 67% 73%, 62% 92%);
+}
+
+.material-kit[data-kit="07"] { /* Camellia in Chalk */
+  --mk-bg: #EAE5D9; --mk-surface: #FBF8ED; --mk-text: #181B1F; --mk-muted: #616261;
+  --mk-accent: #41544A; --mk-accent-text: #FFFFFF; --mk-border: #80817E;
+  --mk-detail: #97A28F; --mk-highlight: #DCABAB;
+  --mk-texture: repeating-linear-gradient(92deg, #4e5a3d32 0 1px, transparent 2px 6px), repeating-linear-gradient(0deg, #ffffff66 0 1px, transparent 2px 6px);
+  --mk-profile: ellipse(66% 93% at 80% 1%);
+  --mk-mark: polygon(77% 35%, 92% 27%, 99% 46%, 98% 64%, 85% 86%, 64% 99%, 36% 97%, 11% 79%, 3% 56%, 8% 33%, 25% 11%, 48% 3%, 70% 8%, 64% 25%, 44% 21%, 27% 30%, 21% 51%, 27% 71%, 43% 81%, 63% 79%, 81% 66%, 85% 50%);
+  --mk-mark-turn: -14deg;
+  --mk-pin: 50%;
+}
+
+.material-kit[data-kit="08"] { /* White Fault */
+  --mk-bg: #E5DBCB; --mk-surface: #F8F1E2; --mk-text: #191B1D; --mk-muted: #5E5D5A;
+  --mk-accent: #494D35; --mk-accent-text: #FFFFFF; --mk-border: #7B7974;
+  --mk-detail: #A99F8C; --mk-highlight: #C5B99F;
+  --mk-profile: polygon(0 91%, 30% 51%, 48% 53%, 57% 32%, 82% 35%, 91% 6%, 100% 9%, 100% 100%, 0 100%);
+  --mk-texture: radial-gradient(circle at 20% 20%, #65665040 0 1px, transparent 2px) 0 0 / 8px 9px, radial-gradient(circle at 50% 60%, #ffffff7a 0 1px, transparent 2px) 2px 2px / 11px 12px;
+  --mk-mark: polygon(4% 88%, 35% 43%, 52% 56%, 74% 14%, 93% 2%, 94% 15%, 83% 25%, 57% 71%, 37% 59%, 11% 94%);
+  --mk-signal-mark: circle(36% at 61% 58%);
+  --mk-mark-position: 62% -10%;
+}
+
+.material-kit[data-kit="09"] { /* Mercury Caustic */
+  --mk-bg: #D4E3DE; --mk-surface: #EFF5F1; --mk-text: #191B20; --mk-muted: #5B5F61;
+  --mk-accent: #435259; --mk-accent-text: #FFFFFF; --mk-border: #797D7E;
+  --mk-detail: #7E8F8B; --mk-highlight: #BDCAD3;
+  --mk-texture: repeating-radial-gradient(ellipse at 98% 5%, #ffffff7f 0 2px, #22636030 3px 5px, #ffffff0a 6px 12px);
+  --mk-profile: ellipse(64% 67% at 78% 42%);
+  --mk-mark: polygon(8% 21%, 20% 10%, 49% 41%, 62% 45%, 88% 35%, 97% 53%, 91% 74%, 70% 78%, 56% 63%, 25% 64%, 11% 88%, 1% 79%, 17% 52%, 46% 52%);
+  --mk-mark-position: 28% 0%;
+}
+
+.material-kit[data-kit="10"] { /* Cobalt Window */
+  --mk-bg: #10132C; --mk-surface: #202750; --mk-text: #F5F4E1; --mk-muted: #93969E;
+  --mk-accent: #D8E46A; --mk-accent-text: #14151A; --mk-border: #717587;
+  --mk-detail: #345DE0; --mk-highlight: #AEB9C6;
+  --mk-texture: linear-gradient(52deg, transparent 43%, #bad4fd62 43% 44%, #b2e3f425 45% 52%, #9baeef64 53%, transparent 56%), linear-gradient(122deg, transparent 51%, #e7f95362 52% 54%, transparent 56%);
+  --mk-profile: polygon(0 93%, 54% 2%, 87% 2%, 100% 27%, 100% 100%);
+  --mk-mark: polygon(49% 8%, 96% 86%, 4% 86%);
+  --mk-mark-size: 2.45rem;
+  --mk-pin: 3px;
+}
+
+.material-kit[data-kit="11"] { /* Basalt Lantern */
+  --mk-bg: #151719; --mk-surface: #25282A; --mk-text: #F9EDDE; --mk-muted: #97928B;
+  --mk-accent: #F2B359; --mk-accent-text: #14151A; --mk-border: #76736E;
+  --mk-detail: #575A5B; --mk-highlight: #E6EEF0;
+  --mk-profile: polygon(0 87%, 26% 87%, 26% 68%, 45% 68%, 45% 47%, 62% 47%, 62% 27%, 100% 27%, 100% 100%, 0 100%);
+  --mk-texture: repeating-linear-gradient(165deg, #ffffff18 0 1px, transparent 1px 10px), radial-gradient(ellipse at 73% 54%, #ed9b4a92, transparent 51%);
+  --mk-mark: inset(24%);
+  --mk-mark-position: 40% 10%;
+  --mk-pin: 2px;
+}
+
+.material-kit[data-kit="12"] { /* Parchment Press */
+  --mk-bg: #EEE1CC; --mk-surface: #FBF4E7; --mk-text: #1C1A1C; --mk-muted: #63605D;
+  --mk-accent: #67462F; --mk-accent-text: #FFFFFF; --mk-border: #837E79;
+  --mk-detail: #C4A984; --mk-highlight: #D3B28A;
+  --mk-texture: repeating-linear-gradient(90deg, #70533736 0 1px, #ffffff66 1px 2px, transparent 2px 8px);
+  --mk-profile: polygon(0 73%, 38% 61%, 49% 22%, 100% 18%, 100% 100%, 0 100%);
+  --mk-rail: repeating-linear-gradient(90deg, var(--mk-detail) 0 1px, var(--mk-highlight) 1px 2px, var(--mk-surface) 2px 9px);
+  --mk-mark: inset(32% round 3px);
+  --mk-mark-position: 68% 14%;
+}
+
+.material-kit[data-kit="13"] { /* Iris Slip */
+  --mk-bg: #10152D; --mk-surface: #233153; --mk-text: #F2EBF3; --mk-muted: #9B9DB0;
+  --mk-accent: #C4A1EE; --mk-accent-text: #14151A; --mk-border: #787D95;
+  --mk-detail: #506AB7; --mk-highlight: #ECE1CD;
+  --mk-texture: repeating-linear-gradient(11deg, #070a2b50 0 2px, #ddc8f330 3px 4px, transparent 4px 11px);
+  --mk-profile: ellipse(66% 64% at 85% 70%);
+  --mk-mark: inset(39% 11% round 12px);
+  --mk-mark-turn: -15deg;
+  --mk-pin: 17px;
+}
+
+.material-kit[data-kit="14"] { /* Chalklight Route */
+  --mk-bg: #E9ECE9; --mk-surface: #F8F7EF; --mk-text: #191C21; --mk-muted: #656667;
+  --mk-accent: #425963; --mk-accent-text: #FFFFFF; --mk-border: #848584;
+  --mk-detail: #A5B8C2; --mk-highlight: #E8DE99;
+  --mk-texture: linear-gradient(133deg, transparent 36%, #ffffff91 50%, #92c8df5a 55%, transparent 76%);
+  --mk-profile: polygon(0 90%, 28% 66%, 50% 66%, 50% 35%, 100% 35%, 100% 89%, 52% 89%, 52% 100%, 0 100%);
+  --mk-mark: polygon(4% 79%, 53% 79%, 53% 35%, 73% 35%, 73% 19%, 96% 19%, 96% 54%, 67% 54%, 67% 94%, 4% 94%);
+  --mk-mark-position: 44% 5%;
+}
+
+.material-kit[data-kit="15"] { /* Zircon Index */
+  --mk-bg: #DFE3E5; --mk-surface: #F7F8F4; --mk-text: #221A19; --mk-muted: #645F5D;
+  --mk-accent: #A34612; --mk-accent-text: #FFFFFF; --mk-border: #827E7C;
+  --mk-detail: #555B5F; --mk-highlight: #F08436;
+  --mk-texture: repeating-linear-gradient(4deg, #ffffff5a 0 1px, transparent 1px 6px);
+  --mk-profile: polygon(0 15%, 47% 15%, 47% 39%, 68% 59%, 100% 59%, 100% 100%, 0 100%);
+  --mk-mark: polygon(7% 15%, 50% 15%, 78% 48%, 94% 48%, 94% 85%, 62% 85%, 62% 54%, 45% 29%, 7% 29%);
+  --mk-mark-turn: -9deg;
+  --mk-mark-position: 59% 3%;
+}
+
+.material-kit[data-kit="16"] { /* Vermilion Hinge */
+  --mk-bg: #270D14; --mk-surface: #3F171C; --mk-text: #FBECE4; --mk-muted: #A38886;
+  --mk-accent: #FFAB82; --mk-accent-text: #14151A; --mk-border: #866868;
+  --mk-detail: #A9342B; --mk-highlight: #FD5C37;
+  --mk-texture: repeating-linear-gradient(140deg, #19091358 0 3px, #ffc48746 4px 6px, transparent 7px 17px);
+  --mk-profile: polygon(0 100%, 30% 39%, 54% 39%, 65% 17%, 100% 17%, 100% 100%);
+  --mk-mark: polygon(7% 23%, 39% 23%, 39% 40%, 59% 40%, 59% 23%, 93% 23%, 93% 38%, 72% 38%, 72% 63%, 93% 63%, 93% 78%, 59% 78%, 59% 59%, 39% 59%, 39% 78%, 7% 78%, 7% 63%, 25% 63%, 25% 38%, 7% 38%);
+  --mk-mark-size: 2.3rem;
+}
+
+.material-kit[data-kit="17"] { /* Salt at Low Tide */
+  --mk-bg: #DCE1DB; --mk-surface: #F3EDE1; --mk-text: #171C20; --mk-muted: #5D5F5E;
+  --mk-accent: #365956; --mk-accent-text: #FFFFFF; --mk-border: #7C7C79;
+  --mk-detail: #C78F88; --mk-highlight: #B6C8C4;
+  --mk-profile: ellipse(72% 44% at 67% 72%);
+  --mk-texture: repeating-radial-gradient(ellipse at 63% 105%, #ffffff77 0 2px, #675e5e2f 3px 4px, transparent 5px 10px);
+  --mk-mark: polygon(6% 68%, 22% 56%, 26% 42%, 34% 46%, 35% 57%, 52% 49%, 57% 29%, 66% 31%, 67% 43%, 82% 38%, 87% 23%, 96% 28%, 94% 49%, 70% 58%, 46% 66%, 10% 81%);
+  --mk-mark-position: 43% 9%;
+}
+
+.material-kit[data-kit="18"] { /* Saffron Hem */
+  --mk-bg: #141A26; --mk-surface: #252A34; --mk-text: #F9EEDF; --mk-muted: #979490;
+  --mk-accent: #F0B85B; --mk-accent-text: #14151A; --mk-border: #767475;
+  --mk-detail: #5B4B3F; --mk-highlight: #9D7B50;
+  --mk-texture: repeating-linear-gradient(6deg, #a6804e60 0 1px, transparent 2px 4px, #00000040 4px 6px, transparent 7px 10px);
+  --mk-profile: polygon(0 83%, 37% 32%, 82% 4%, 100% 5%, 100% 100%, 0 100%);
+  --mk-mark: inset(42% 7% round 2px);
+  --mk-mark-turn: -21deg;
+  --mk-rail: repeating-linear-gradient(90deg, var(--mk-detail) 0 6px, var(--mk-highlight) 7px 21px, var(--mk-detail) 22px 27px);
+}
+
+.material-kit[data-kit="19"] { /* Hellebore Shade */
+  --mk-bg: #E1D8C7; --mk-surface: #F4EDE0; --mk-text: #1A191F; --mk-muted: #5E5B5B;
+  --mk-accent: #52394E; --mk-accent-text: #FFFFFF; --mk-border: #7A7674;
+  --mk-detail: #777E68; --mk-highlight: #B2AA77;
+  --mk-profile: ellipse(62% 64% at 82% 47%);
+  --mk-texture: linear-gradient(48deg, #67447150, transparent 34% 65%, #f4ddcf75), repeating-linear-gradient(147deg, #786a6437 0 1px, transparent 1px 5px);
+  --mk-mark: polygon(11% 95%, 18% 73%, 62% 49%, 73% 16%, 87% 7%, 89% 18%, 83% 27%, 74% 57%, 52% 73%, 42% 72%, 25% 84%, 21% 95%);
+  --mk-mark-position: 51% -14%;
+}
+
+.material-kit[data-kit="20"] { /* Split Periscope */
+  --mk-bg: #161C24; --mk-surface: #29313B; --mk-text: #F1F1F1; --mk-muted: #999DA1;
+  --mk-accent: #B7CFDE; --mk-accent-text: #14151A; --mk-border: #777C82;
+  --mk-detail: #71495C; --mk-highlight: #7C8C99;
+  --mk-texture: repeating-radial-gradient(circle at 33% 90%, #bddef240 0 2px, transparent 3px 10px), repeating-radial-gradient(circle at 88% 31%, #b47b8b55 0 2px, transparent 3px 12px);
+  --mk-profile: polygon(0 74%, 44% 45%, 44% 18%, 100% 7%, 100% 100%, 0 100%);
+  --mk-mark: polygon(7% 24%, 21% 9%, 44% 9%, 56% 23%, 47% 32%, 38% 22%, 27% 22%, 18% 34%, 18% 52%, 29% 64%, 56% 64%, 56% 34%, 94% 34%, 94% 81%, 25% 81%, 7% 64%);
+  --mk-mark-position: 57% 5%;
+  --mk-control: 6px;
+}
+
+.material-kit[data-kit="21"] { /* Blue Spiral Cut */
+  --mk-bg: #141A24; --mk-surface: #262E3A; --mk-text: #EAEEF2; --mk-muted: #949AA1;
+  --mk-accent: #8BB9E5; --mk-accent-text: #14151A; --mk-border: #727982;
+  --mk-detail: #3D6285; --mk-highlight: #B5C4D1;
+  --mk-texture: repeating-radial-gradient(circle at 68% 54%, #9bc5ef54 0 1px, #0000003c 1px 3px, transparent 3px 8px);
+  --mk-profile: ellipse(64% 77% at 81% 61%);
+  --mk-mark: polygon(6% 51%, 13% 28%, 31% 13%, 61% 9%, 82% 20%, 94% 39%, 93% 63%, 81% 83%, 59% 91%, 38% 87%, 26% 72%, 25% 53%, 35% 37%, 54% 31%, 71% 39%, 74% 61%, 50% 61%, 49% 49%, 39% 56%, 42% 68%, 54% 75%, 71% 69%, 79% 54%, 76% 38%, 59% 25%, 37% 25%, 23% 38%, 21% 55%, 20% 71%, 9% 64%);
+  --mk-mark-position: 55% 0%;
+}
+
+.material-kit[data-kit="22"] { /* Apricot Afterimage */
+  --mk-bg: #F2E3DC; --mk-surface: #FDF5EC; --mk-text: #1C1A22; --mk-muted: #666265;
+  --mk-accent: #674C66; --mk-accent-text: #FFFFFF; --mk-border: #847F7F;
+  --mk-detail: #D9967A; --mk-highlight: #D3C87A;
+  --mk-profile: ellipse(77% 54% at 73% 30%);
+  --mk-texture: radial-gradient(ellipse at 87% 95%, transparent 45%, #e9a98ca2 47%, #f6d5a96c 50%, #b1adde80 53%, transparent 59%);
+  --mk-mark: polygon(9% 64%, 19% 71%, 41% 70%, 62% 60%, 79% 45%, 94% 24%, 86% 50%, 69% 69%, 45% 83%, 21% 83%);
+  --mk-mark-turn: -10deg;
+  --mk-control: 5px 13px;
+}
+
+.material-kit[data-kit="23"] { /* Nephrite Chamber */
+  --mk-bg: #14231C; --mk-surface: #25392D; --mk-text: #F4F3EC; --mk-muted: #9BA39A;
+  --mk-accent: #D1D9B8; --mk-accent-text: #14151A; --mk-border: #788379;
+  --mk-detail: #5D7662; --mk-highlight: #C5CBC0;
+  --mk-texture: repeating-radial-gradient(ellipse at 64% 12%, #c3e2a428 0 2px, #1b2e1d7b 3px 7px, transparent 8px 16px);
+  --mk-profile: ellipse(72% 53% at 73% 24%);
+  --mk-mark: polygon(76% 22%, 93% 33%, 98% 51%, 94% 72%, 77% 88%, 54% 91%, 30% 84%, 15% 67%, 10% 43%, 17% 26%, 23% 45%, 39% 61%, 60% 67%, 77% 59%, 86% 46%, 64% 46%, 64% 33%, 82% 33%);
+  --mk-pin: 50%;
+  --mk-mark-position: 48% 11%;
+}
+
+.material-kit[data-kit="24"] { /* Raspberry Seam */
+  --mk-bg: #2F1020; --mk-surface: #481B30; --mk-text: #F9ECEE; --mk-muted: #A98E98;
+  --mk-accent: #F1ACCB; --mk-accent-text: #14151A; --mk-border: #8D6D7A;
+  --mk-detail: #AE3C63; --mk-highlight: #B8ADB1;
+  --mk-texture: repeating-linear-gradient(134deg, #ff9bbb14 0 1px, #00000029 2px 3px, transparent 4px 7px);
+  --mk-profile: polygon(0 83%, 20% 65%, 45% 68%, 66% 29%, 100% 6%, 100% 100%, 7% 100%);
+  --mk-mark: polygon(51% 7%, 92% 52%, 48% 93%, 7% 49%);
+  --mk-mark-position: 60% 26%;
+  --mk-control: 12px 4px;
+}
+
+.material-kit[data-kit="25"] { /* Craspedia Shadow */
+  --mk-bg: #201913; --mk-surface: #352A20; --mk-text: #F8F0DF; --mk-muted: #A09789;
+  --mk-accent: #EAC25E; --mk-accent-text: #14151A; --mk-border: #81776A;
+  --mk-detail: #78634A; --mk-highlight: #B38C53;
+  --mk-texture: radial-gradient(circle at 63% 35%, #f4cf7c81, transparent 29%), repeating-linear-gradient(6deg, #00000049 0 2px, #f2c56325 2px 3px, transparent 4px 10px);
+  --mk-profile: ellipse(71% 57% at 77% 83%);
+  --mk-mark: polygon(21% 91%, 49% 36%, 46% 20%, 51% 9%, 64% 4%, 76% 7%, 85% 17%, 89% 31%, 84% 42%, 72% 49%, 58% 47%, 29% 96%);
+  --mk-mark-position: 40% 2%;
+  --mk-mark-turn: 13deg;
+}
+
+.material-kit[data-kit="26"] { /* Rosewater Focus */
+  --mk-bg: #F3DEDB; --mk-surface: #FCF1E9; --mk-text: #20191E; --mk-muted: #665E5F;
+  --mk-accent: #8D3F40; --mk-accent-text: #FFFFFF; --mk-border: #857C7B;
+  --mk-detail: #D88C86; --mk-highlight: #C59178;
+  --mk-texture: radial-gradient(circle at 30% 20%, #ffffff99 0 1px, #895e5b4d 2px, transparent 3px) 0 0 / 9px 8px, radial-gradient(circle at 50% 84%, #ffffff82 0 1px, transparent 2px) 4px 4px / 8px 11px;
+  --mk-profile: ellipse(66% 62% at 67% 70%);
+  --mk-mark: circle(24% at 61% 51%);
+  --mk-mark-position: 44% -5%;
+  --mk-mark-size: 2.6rem;
+}
+
+.material-kit[data-kit="27"] { /* Copper Membrane */
+  --mk-bg: #112728; --mk-surface: #1B3A3D; --mk-text: #F9ECE4; --mk-muted: #9EA3A0;
+  --mk-accent: #F0A883; --mk-accent-text: #14151A; --mk-border: #768381;
+  --mk-detail: #98624D; --mk-highlight: #7DA698;
+  --mk-texture: radial-gradient(circle, #082729a0 27%, #f1ac8270 32%, transparent 43%) 0 0 / 9px 8px, linear-gradient(146deg, #7b3f364d, transparent 72%);
+  --mk-profile: polygon(0 100%, 24% 17%, 93% 4%, 100% 29%, 95% 100%);
+  --mk-mark: polygon(5% 44%, 25% 44%, 25% 56%, 5% 56%, 5% 50%, 38% 50%, 38% 38%, 60% 38%, 60% 62%, 38% 62%, 38% 50%, 70% 50%, 70% 29%, 94% 29%, 94% 71%, 70% 71%, 70% 50%, 5% 50%);
+  --mk-mark-turn: -17deg;
+  --mk-mark-size: 2.6rem;
+}
+
+.material-kit[data-kit="28"] { /* Citron Deflection */
+  --mk-bg: #181919; --mk-surface: #292D28; --mk-text: #F5F6E1; --mk-muted: #95988A;
+  --mk-accent: #D9F36B; --mk-accent-text: #14151A; --mk-border: #77796E;
+  --mk-detail: #747E33; --mk-highlight: #88918D;
+  --mk-texture: linear-gradient(121deg, transparent 32%, #dff37844 39%, #e5ff7ba0 42%, transparent 46%), linear-gradient(49deg, transparent 54%, #a8cf315d 62%, #efffa4aa 64%, transparent 69%);
+  --mk-profile: polygon(0 77%, 30% 21%, 56% 20%, 74% 53%, 100% 44%, 100% 100%, 38% 100%);
+  --mk-mark: polygon(3% 77%, 40% 19%, 68% 19%, 68% 35%, 49% 35%, 27% 68%, 58% 68%, 76% 45%, 92% 45%, 69% 84%, 3% 84%);
+  --mk-mark-position: 33% 9%;
+}
+
+.material-kit[data-kit="29"] { /* Lapis Register */
+  --mk-bg: #E0E0DF; --mk-surface: #F5F3EF; --mk-text: #161925; --mk-muted: #5D5F66;
+  --mk-accent: #243F87; --mk-accent-text: #FFFFFF; --mk-border: #7D7D82;
+  --mk-detail: #737D9D; --mk-highlight: #AA8C47;
+  --mk-texture: linear-gradient(137deg, transparent 34%, #2a4297b0 35% 37%, #d3b973a6 37.5%, #2e408e96 38% 57%, #f0e4c09a 57% 58%, #343f8c54 59%, transparent 61%), radial-gradient(circle, #e8cb6a8c 1px, transparent 2px) 0 0 / 10px 11px;
+  --mk-profile: polygon(0 93%, 46% 13%, 51% 22%, 63% 6%, 100% 4%, 100% 100%);
+  --mk-mark: polygon(2% 81%, 37% 55%, 35% 42%, 41% 28%, 54% 20%, 67% 23%, 76% 30%, 91% 18%, 98% 26%, 81% 40%, 82% 54%, 75% 69%, 59% 76%, 44% 72%, 44% 67%, 9% 94%);
+  --mk-mark-position: 47% 6%;
+}
+
+.material-kit[data-kit="30"] { /* Juniper Saddle Stitch */
+  --mk-bg: #132420; --mk-surface: #213632; --mk-text: #F6F0E9; --mk-muted: #9AA09A;
+  --mk-accent: #DFC8A2; --mk-accent-text: #14151A; --mk-border: #76807B;
+  --mk-detail: #6D8069; --mk-highlight: #9AA69E;
+  --mk-texture: radial-gradient(ellipse at 29% 30%, #f7dbc54a 0 1px, #0000003d 2px, transparent 3px) 0 0 / 8px 6px, repeating-linear-gradient(123deg, #00000013 0 2px, transparent 2px 6px);
+  --mk-profile: polygon(0 0, 100% 0, 100% 100%, 19% 100%, 27% 77%, 32% 60%, 31% 44%, 22% 25%);
+  --mk-mark: polygon(8% 14%, 20% 15%, 23% 36%, 13% 37%, 13% 31%, 27% 48%, 37% 42%, 49% 62%, 39% 71%, 35% 65%, 56% 73%, 61% 64%, 86% 67%, 86% 78%, 58% 77%, 56% 73%, 35% 65%, 13% 31%);
+  --mk-rail: repeating-linear-gradient(143deg, var(--mk-highlight) 0 4px, var(--mk-detail) 4px 10px);
+  --mk-pin: 50% 50% 20% 20%;
+}
+
+.material-kit[data-kit="31"] { /* Calla Curve */
+  --mk-bg: #EAE3D1; --mk-surface: #FBF3E1; --mk-text: #1C1B1C; --mk-muted: #63605B;
+  --mk-accent: #655129; --mk-accent-text: #FFFFFF; --mk-border: #837E77;
+  --mk-detail: #A58C54; --mk-highlight: #C2CA9B;
+  --mk-texture: repeating-linear-gradient(55deg, #aa7a4745 0 1px, #ffffff2b 1px 3px, transparent 3px 8px), repeating-linear-gradient(122deg, #d8a86958 0 1px, transparent 2px 9px);
+  --mk-profile: ellipse(68% 81% at 79% 90%);
+  --mk-mark: polygon(8% 88%, 12% 64%, 23% 45%, 40% 29%, 68% 21%, 80% 13%, 95% 18%, 91% 37%, 77% 46%, 62% 38%, 44% 48%, 27% 67%, 20% 91%);
+  --mk-mark-turn: 16deg;
+  --mk-mark-position: 50% 6%;
+}
+
+.material-kit[data-kit="32"] { /* Polar Slip */
+  --mk-bg: #E1E9EE; --mk-surface: #F6F7F5; --mk-text: #171C24; --mk-muted: #616469;
+  --mk-accent: #34597E; --mk-accent-text: #FFFFFF; --mk-border: #808386;
+  --mk-detail: #A7C4DD; --mk-highlight: #E6C99B;
+  --mk-texture: linear-gradient(117deg, transparent 24%, #b6d9f556 39%, #f3fdffb3 41%, #eaacd56a 43%, #ffffff67 45% 52%, transparent 56%);
+  --mk-profile: polygon(0 76%, 30% 29%, 100% 9%, 100% 67%, 52% 89%, 0 91%);
+  --mk-mark: polygon(4% 31%, 96% 31%, 96% 67%, 4% 67%, 4% 57%, 35% 57%, 35% 41%, 16% 41%, 16% 57%, 35% 57%, 35% 41%, 84% 41%, 84% 57%, 35% 57%, 4% 57%);
+  --mk-mark-turn: -15deg;
+  --mk-control: 4px;
+}
+
+.material-kit[data-kit="33"] { /* Oxide Vent */
+  --mk-bg: #191C22; --mk-surface: #2B3138; --mk-text: #F9EBE5; --mk-muted: #A09B9B;
+  --mk-accent: #F5A08B; --mk-accent-text: #14151A; --mk-border: #7D7B7D;
+  --mk-detail: #9C4A3B; --mk-highlight: #9EA7B3;
+  --mk-texture: radial-gradient(ellipse, #3914138f 27%, #ee97733d 38%, transparent 48%) 0 0 / 13px 7px, linear-gradient(90deg, #00000024 20%, #a94a3ab0 69%, transparent 85%);
+  --mk-profile: polygon(0 85%, 26% 85%, 41% 27%, 92% 27%, 100% 37%, 100% 100%, 32% 100%);
+  --mk-mark: inset(30% 12% round 999px);
+  --mk-mark-turn: 12deg;
+  --mk-pin: 32%;
+}
+
+.material-kit[data-kit="34"] { /* Violet Echo */
+  --mk-bg: #1D1532; --mk-surface: #2D2343; --mk-text: #FAEBE2; --mk-muted: #9E919A;
+  --mk-accent: #F9A275; --mk-accent-text: #14151A; --mk-border: #7D7181;
+  --mk-detail: #6650A0; --mk-highlight: #B7B5C9;
+  --mk-profile: ellipse(64% 70% at 78% 48%);
+  --mk-texture: repeating-radial-gradient(circle at 73% 57%, #9387d34f 0 1px, #f99b7997 2px 4px, transparent 5px 12px);
+  --mk-mark: polygon(82% 64%, 95% 59%, 92% 78%, 81% 89%, 60% 97%, 33% 94%, 13% 79%, 4% 57%, 8% 33%, 24% 14%, 46% 7%, 64% 10%, 61% 24%, 43% 23%, 28% 35%, 22% 52%, 26% 70%, 40% 78%, 57% 82%, 73% 78%);
+  --mk-mark-turn: 19deg;
+  --mk-mark-position: 39% 0%;
+}
+
+.material-kit[data-kit="35"] { /* Red Dune Section */
+  --mk-bg: #EEE0D3; --mk-surface: #F9EFE4; --mk-text: #20191C; --mk-muted: #655D5C;
+  --mk-accent: #8A392B; --mk-accent-text: #FFFFFF; --mk-border: #847B78;
+  --mk-detail: #BD7056; --mk-highlight: #D7A273;
+  --mk-texture: repeating-linear-gradient(163deg, #a147366b 0 2px, #ffffff60 2px 3px, #a65d4b42 3px 6px, transparent 6px 14px);
+  --mk-profile: polygon(0 100%, 26% 57%, 49% 41%, 64% 35%, 100% 22%, 100% 100%);
+  --mk-mark: polygon(3% 67%, 27% 54%, 45% 49%, 48% 36%, 63% 25%, 77% 24%, 87% 35%, 97% 32%, 97% 49%, 84% 54%, 79% 65%, 63% 71%, 49% 65%, 30% 72%, 8% 84%);
+  --mk-mark-position: 45% 19%;
+}
+
+.material-kit[data-kit="36"] { /* Ecru Tension */
+  --mk-bg: #E9DECC; --mk-surface: #F9F3E7; --mk-text: #19191D; --mk-muted: #615F5E;
+  --mk-accent: #484035; --mk-accent-text: #FFFFFF; --mk-border: #7E7B78;
+  --mk-detail: #7F6E5A; --mk-highlight: #BDAC90;
+  --mk-texture: repeating-linear-gradient(7deg, #9c805c54 0 1px, transparent 2px 5px), repeating-linear-gradient(96deg, #ffffff81 0 2px, #472c1726 2px 3px, transparent 3px 6px);
+  --mk-profile: polygon(0 24%, 51% 24%, 100% 20%, 100% 100%, 31% 100%);
+  --mk-mark: polygon(4% 46%, 58% 46%, 60% 38%, 69% 34%, 78% 39%, 79% 46%, 96% 46%, 96% 60%, 78% 60%, 76% 67%, 66% 68%, 59% 62%, 58% 60%, 4% 60%);
+  --mk-mark-turn: 1deg;
+  --mk-control: 3px;
+}
+
+.material-kit[data-kit="37"] { /* Poppy Shadow Line */
+  --mk-bg: #EEE6D8; --mk-surface: #FBF4E7; --mk-text: #221A1B; --mk-muted: #6A625E;
+  --mk-accent: #A34620; --mk-accent-text: #FFFFFF; --mk-border: #88807B;
+  --mk-detail: #6A7567; --mk-highlight: #E57941;
+  --mk-texture: repeating-linear-gradient(131deg, #4f51472b 0 1px, #ffffff53 2px 3px, transparent 4px 8px);
+  --mk-profile: ellipse(61% 81% at 88% 93%);
+  --mk-mark: polygon(74% 14%, 87% 22%, 79% 31%, 62% 23%, 40% 23%, 23% 40%, 21% 61%, 30% 74%, 54% 79%, 70% 72%, 69% 56%, 95% 55%, 96% 66%, 83% 66%, 85% 81%, 59% 95%, 31% 91%, 11% 77%, 4% 54%, 10% 33%, 31% 13%, 55% 8%);
+  --mk-mark-position: 40% 4%;
+  --mk-pin: 30%;
+}
+
+.material-kit[data-kit="38"] { /* Honey Diffusion */
+  --mk-bg: #251912; --mk-surface: #3D2617; --mk-text: #F9F0E3; --mk-muted: #A39385;
+  --mk-accent: #F5C678; --mk-accent-text: #14151A; --mk-border: #847365;
+  --mk-detail: #A86C3C; --mk-highlight: #FAE1AC;
+  --mk-texture: repeating-radial-gradient(ellipse at 86% 4%, #b2653270 0 2px, #ffda9d6d 3px 6px, #4a291e8a 7px 11px, transparent 12px 18px);
+  --mk-profile: polygon(0 87%, 52% 37%, 87% 3%, 100% 3%, 100% 100%, 6% 100%);
+  --mk-mark: polygon(9% 68%, 34% 55%, 71% 14%, 87% 21%, 48% 67%, 26% 88%, 9% 88%, 20% 79%, 37% 71%, 31% 67%, 14% 78%);
+  --mk-mark-position: 47% 13%;
+  --mk-control: 9px 23px;
+}
+
+.material-kit[data-kit="39"] { /* Ivory Lattice */
+  --mk-bg: #EAE8E0; --mk-surface: #F7F6F0; --mk-text: #171C25; --mk-muted: #616468;
+  --mk-accent: #365785; --mk-accent-text: #FFFFFF; --mk-border: #808284;
+  --mk-detail: #666C73; --mk-highlight: #B1BDD0;
+  --mk-texture: repeating-linear-gradient(0deg, #333c5b5a 0 1px, transparent 2px 7px), repeating-linear-gradient(90deg, #ffffff70 0 2px, #4f4e4b5b 3px, transparent 4px 7px);
+  --mk-profile: polygon(0 0, 54% 0, 54% 18%, 84% 18%, 84% 40%, 100% 40%, 100% 100%, 27% 100%, 27% 67%, 0 67%);
+  --mk-mark: polygon(8% 8%, 92% 8%, 92% 92%, 8% 92%, 8% 78%, 23% 78%, 23% 23%, 45% 23%, 45% 77%, 58% 77%, 58% 23%, 77% 23%, 77% 77%, 23% 77%, 8% 77%);
+  --mk-mark-turn: 0deg;
+}
+
+.material-kit[data-kit="40"] { /* Lagoon Contrast */
+  --mk-bg: #081D25; --mk-surface: #113343; --mk-text: #FBE8EE; --mk-muted: #999CA6;
+  --mk-accent: #FF8EC9; --mk-accent-text: #14151A; --mk-border: #717D89;
+  --mk-detail: #227383; --mk-highlight: #7C325F;
+  --mk-texture: linear-gradient(145deg, transparent 52%, #d6dcf780 53%, #99246b9e 54%, #ff78bbad 57%, transparent 59%), radial-gradient(ellipse at 100% 11%, #eb77bf65, transparent 44%);
+  --mk-profile: polygon(0 95%, 38% 24%, 61% 15%, 61% 0, 100% 0, 100% 100%);
+  --mk-mark: polygon(81% 15%, 99% 39%, 98% 60%, 90% 77%, 74% 92%, 54% 97%, 33% 91%, 15% 80%, 7% 65%, 6% 45%, 12% 29%);
+  --mk-mark-size: 2.35rem;
+  --mk-mark-turn: -26deg;
+}
+
+.material-kit[data-kit="41"] { /* Feldspar Plane */
+  --mk-bg: #241F2C; --mk-surface: #362D3B; --mk-text: #F0EEF1; --mk-muted: #A09BA3;
+  --mk-accent: #B1B4E0; --mk-accent-text: #14151A; --mk-border: #807A84;
+  --mk-detail: #6A849E; --mk-highlight: #AD7C69;
+  --mk-texture: linear-gradient(135deg, transparent 25%, #9e90d867 43%, #93d7df69 45%, #55549061 49%, #b2bddf32 58%, transparent 70%), repeating-linear-gradient(158deg, #ffffff2c 0 1px, transparent 2px 10px);
+  --mk-profile: polygon(0 89%, 37% 89%, 37% 59%, 54% 59%, 54% 26%, 100% 26%, 100% 100%, 0 100%);
+  --mk-mark: circle(21% at 62% 61%);
+  --mk-mark-position: 36% 9%;
+  --mk-control: 6px 2px;
+}
+
+.material-kit[data-kit="42"] { /* Lilac Pincord */
+  --mk-bg: #EADDE2; --mk-surface: #F7ECED; --mk-text: #1C1A22; --mk-muted: #625D63;
+  --mk-accent: #694B66; --mk-accent-text: #FFFFFF; --mk-border: #817B7F;
+  --mk-detail: #9E7D95; --mk-highlight: #C3B9BD;
+  --mk-texture: repeating-linear-gradient(97deg, #4328395d 0 2px, #ffffff5a 2px 4px, transparent 4px 7px);
+  --mk-profile: polygon(0 88%, 21% 81%, 41% 19%, 83% 19%, 100% 6%, 100% 100%);
+  --mk-mark: polygon(7% 29%, 18% 29%, 18% 71%, 7% 71%, 7% 62%, 31% 62%, 31% 25%, 48% 25%, 48% 75%, 31% 75%, 31% 62%, 61% 62%, 61% 21%, 94% 21%, 94% 79%, 61% 79%, 61% 62%, 7% 62%);
+  --mk-mark-turn: 11deg;
+  --mk-control: 12px;
+}
+
+.material-kit[data-kit="43"] { /* Anthurium Lacquer */
+  --mk-bg: #271016; --mk-surface: #431B22; --mk-text: #F9EBE6; --mk-muted: #A78D8E;
+  --mk-accent: #F3A290; --mk-accent-text: #14151A; --mk-border: #8A6C6E;
+  --mk-detail: #87483E; --mk-highlight: #899874;
+  --mk-profile: ellipse(70% 88% at 87% 107%);
+  --mk-texture: radial-gradient(ellipse at 70% 101%, #ffffff60 25%, #f2a48c84 34%, #26121c00 42%), linear-gradient(139deg, transparent 53%, #fbbeb965 59%, transparent 62%);
+  --mk-mark: polygon(6% 91%, 15% 56%, 34% 29%, 66% 9%, 92% 13%, 98% 27%, 74% 25%, 54% 37%, 40% 54%, 64% 54%, 64% 73%, 36% 73%, 22% 95%);
+  --mk-mark-position: 45% 13%;
+}
+
+.material-kit[data-kit="44"] { /* Fresnel Crescent */
+  --mk-bg: #21192D; --mk-surface: #34293E; --mk-text: #F1F0F6; --mk-muted: #9C96A3;
+  --mk-accent: #B8C8FF; --mk-accent-text: #14151A; --mk-border: #7E7786;
+  --mk-detail: #786881; --mk-highlight: #C7C4CF;
+  --mk-texture: repeating-radial-gradient(circle at 81% 81%, #e1dbf66b 0 1px, #462d575d 2px 3px, transparent 5px 8px);
+  --mk-profile: ellipse(69% 65% at 77% 80%);
+  --mk-mark: polygon(7% 82%, 18% 43%, 34% 24%, 56% 12%, 79% 10%, 88% 21%, 69% 26%, 48% 33%, 34% 49%, 20% 73%, 30% 73%, 30% 95%, 7% 95%);
+  --mk-mark-turn: 21deg;
+  --mk-pin: 4px;
+}
+
+.material-kit[data-kit="45"] { /* Sintered Tide */
+  --mk-bg: #DEE5E9; --mk-surface: #F1F4F5; --mk-text: #171C23; --mk-muted: #5F6368;
+  --mk-accent: #365E70; --mk-accent-text: #FFFFFF; --mk-border: #7B7F84;
+  --mk-detail: #838C93; --mk-highlight: #7DB8CF;
+  --mk-texture: radial-gradient(circle, #3f4f5884 0 1px, transparent 1.7px) 0 0 / 5px 6px, radial-gradient(circle, #ffffff4f 0 1px, transparent 1.9px) 3px 5px / 8px 11px;
+  --mk-profile: polygon(0 0, 100% 0, 100% 100%, 44% 100%, 44% 91%, 28% 91%, 28% 76%, 9% 76%);
+  --mk-mark: polygon(3% 32%, 26% 32%, 26% 69%, 3% 69%, 3% 57%, 37% 57%, 37% 13%, 62% 13%, 62% 86%, 37% 86%, 37% 57%, 73% 57%, 73% 32%, 96% 32%, 96% 69%, 73% 69%, 73% 57%, 3% 57%);
+  --mk-mark-position: 47% 5%;
+}
+
+.material-kit[data-kit="46"] { /* Ruby Crossover */
+  --mk-bg: #151126; --mk-surface: #292440; --mk-text: #EFEFF6; --mk-muted: #9492A2;
+  --mk-accent: #A9BEFF; --mk-accent-text: #14151A; --mk-border: #747185;
+  --mk-detail: #6658AD; --mk-highlight: #B52A48;
+  --mk-texture: linear-gradient(44deg, transparent 39%, #f1537896 41%, #b82f597e 62%, transparent 63%), linear-gradient(134deg, transparent 32%, #455bb1b2 37% 58%, #84a0e78c 60%, transparent 62%);
+  --mk-profile: polygon(0 92%, 30% 17%, 54% 17%, 79% 53%, 100% 41%, 100% 100%, 51% 81%, 22% 100%);
+  --mk-mark: polygon(8% 26%, 25% 13%, 51% 39%, 71% 14%, 92% 22%, 65% 53%, 93% 79%, 74% 91%, 52% 66%, 30% 90%, 11% 75%, 37% 53%);
+  --mk-mark-position: 42% 17%;
+  --mk-mark-turn: -9deg;
+}
+
+.material-kit[data-kit="47"] { /* Hyacinth Blue Hour */
+  --mk-bg: #171D2A; --mk-surface: #292F3C; --mk-text: #F0EFF4; --mk-muted: #989BA3;
+  --mk-accent: #B0BCF5; --mk-accent-text: #14151A; --mk-border: #777A84;
+  --mk-detail: #657D9B; --mk-highlight: #939AA5;
+  --mk-texture: repeating-linear-gradient(143deg, #8f9bd95d 0 1px, transparent 2px 6px), repeating-linear-gradient(53deg, #e3e6fc24 0 2px, transparent 3px 7px);
+  --mk-profile: ellipse(73% 55% at 77% 66%);
+  --mk-mark: polygon(4% 43%, 26% 43%, 24% 30%, 30% 18%, 49% 15%, 59% 26%, 60% 40%, 77% 34%, 91% 41%, 96% 54%, 91% 67%, 75% 73%, 61% 66%, 59% 56%, 43% 56%, 38% 75%, 19% 84%, 7% 73%);
+  --mk-mark-position: 46% 7%;
+  --mk-pin: 61% 44%;
+}
+
+.material-kit[data-kit="48"] { /* Moiré Interval */
+  --mk-bg: #1B2731; --mk-surface: #293844; --mk-text: #F1F2F2; --mk-muted: #9DA4A9;
+  --mk-accent: #BDD6E4; --mk-accent-text: #14151A; --mk-border: #7B848B;
+  --mk-detail: #5E7789; --mk-highlight: #B4C0C9;
+  --mk-texture: repeating-linear-gradient(67deg, #adc7d398 0 1px, transparent 1px 5px), repeating-linear-gradient(82deg, #080e18ad 0 2px, transparent 2px 6px);
+  --mk-profile: polygon(0 87%, 38% 22%, 100% 13%, 100% 100%);
+  --mk-mark: polygon(7% 77%, 38% 18%, 50% 18%, 27% 64%, 51% 64%, 51% 41%, 92% 41%, 92% 85%, 51% 85%, 51% 77%, 7% 89%);
+  --mk-mark-position: 44% 5%;
+  --mk-control: 4px 18px;
+  --mk-pin: 2px;
+}
+
+.material-kit[data-kit="49"] { /* Field Jig */
+  --mk-bg: #E4E1D4; --mk-surface: #F7F3E7; --mk-text: #181C1F; --mk-muted: #5F615F;
+  --mk-accent: #3F564A; --mk-accent-text: #FFFFFF; --mk-border: #7C7D79;
+  --mk-detail: #777864; --mk-highlight: #B1CAD3;
+  --mk-texture: repeating-linear-gradient(140deg, #99977638 0 1px, #35413c47 1px 2px, transparent 3px 8px);
+  --mk-profile: polygon(0 22%, 19% 22%, 29% 56%, 42% 27%, 58% 59%, 75% 22%, 100% 22%, 100% 100%, 0 100%);
+  --mk-mark: polygon(4% 35%, 14% 26%, 30% 63%, 49% 29%, 69% 56%, 77% 38%, 76% 24%, 87% 15%, 97% 26%, 97% 39%, 87% 49%, 71% 79%, 50% 49%, 30% 89%);
+  --mk-mark-position: 41% 14%;
+  --mk-pin: 50%;
+}
+
+.material-kit[data-kit="50"] { /* Opal Turn */
+  --mk-bg: #EADFD5; --mk-surface: #F9F0E8; --mk-text: #1C1920; --mk-muted: #635E60;
+  --mk-accent: #604058; --mk-accent-text: #FFFFFF; --mk-border: #827C7C;
+  --mk-detail: #AF746C; --mk-highlight: #85B8AE;
+  --mk-profile: ellipse(77% 61% at 83% 76%);
+  --mk-texture: radial-gradient(ellipse at 76% 100%, transparent 33%, #92ddd0a6 36%, #f9d3ef7d 40%, #f8bf9d84 45%, #fff4f954 48%, transparent 53%);
+  --mk-plate: linear-gradient(126deg, var(--mk-surface), var(--mk-bg) 37%, var(--mk-highlight) 53%, var(--mk-detail) 71%, var(--mk-accent));
+  --mk-mark: polygon(9% 44%, 19% 29%, 42% 17%, 68% 16%, 85% 27%, 93% 47%, 93% 65%, 81% 81%, 64% 84%, 52% 78%, 45% 63%, 50% 48%, 62% 46%, 68% 55%, 62% 66%, 73% 69%, 81% 58%, 76% 44%, 66% 36%, 46% 30%, 26% 36%, 9% 55%);
+  --mk-control: 7px 19px;
+  --mk-title-font: Baskerville, "Iowan Old Style", Georgia, serif;
+}

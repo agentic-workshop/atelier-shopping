@@ -1,0 +1,259 @@
+/* App layout and interaction stay in each starter. Apply the source construction
+   to the controls and task states through their existing classes and ARIA. */
+html.material-kit {
+  display: block;
+  min-height: 100%;
+  container-type: normal;
+  border: 0;
+  border-radius: 0;
+  background: var(--mk-bg);
+  color: var(--mk-text);
+  box-shadow: none;
+  --paper: var(--mk-bg);
+  --ink: var(--mk-text);
+  --muted: var(--mk-muted);
+  --accent: var(--mk-accent);
+  --accent-hover: var(--mk-accent);
+  --line: var(--mk-border);
+  --rule: var(--mk-border);
+  --on-accent: var(--mk-accent-text);
+  --strong-rule: var(--mk-border);
+  --soft: var(--mk-surface);
+  --control-radius: var(--mk-control);
+  --dim: var(--mk-muted);
+  --display: var(--mk-title-font);
+  --heading: var(--mk-title-font);
+  --serif: var(--mk-title-font);
+  --font-display: var(--mk-title-font);
+  --fit-divider: color-mix(in srgb, var(--mk-border), var(--mk-surface) 52%);
+}
+
+html.material-kit[data-fit-desk="actions"] {
+  --panel: var(--mk-surface);
+  --backdrop: var(--mk-bg);
+  --accent-strong: var(--mk-accent);
+  --accent-light: var(--mk-surface);
+  --tile: var(--mk-surface);
+  --routine: var(--mk-surface);
+}
+html.material-kit[data-fit-desk="shopping"] {
+  --tile: var(--mk-surface);
+  --lavender: var(--mk-surface);
+  --plum: var(--mk-accent);
+  --plum-ink: var(--mk-accent-text);
+  --lime: var(--mk-accent);
+  --lime-line: var(--mk-border);
+}
+html.material-kit[data-fit-desk="briefing"] {
+  --mark-radius: var(--mk-pin);
+  --image-radius: var(--mk-frame);
+}
+html.material-kit[data-fit-desk="research"] {
+  --paper-deep: var(--mk-surface);
+  --line-soft: var(--fit-divider);
+}
+
+.material-kit .mk-header {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(.4rem, 2vw, .8rem);
+  min-height: 5.4rem;
+  padding: .65rem clamp(.55rem, 2.5vw, 1rem);
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-frame);
+  background: var(--mk-surface);
+}
+.material-kit .mk-header > :not(.mk-seam) {
+  position: relative;
+  z-index: 1;
+}
+.material-kit .mk-header > .mk-seam[hidden] {
+  display: grid !important;
+  position: absolute;
+  inset: 0 0 0 auto;
+  inline-size: min(49%, 18rem);
+}
+.material-kit .mk-header > .mk-seam::after {
+  margin-inline: 10% auto;
+}
+.material-kit .mk-header :is(.brand, .wordmark, h1) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--mk-text);
+  font-family: var(--mk-title-font);
+  font-size: clamp(1.15rem, 5vw, 1.75rem);
+  font-weight: var(--mk-title-weight);
+  background: var(--mk-surface);
+  box-shadow: 4px 0 8px 3px var(--mk-surface);
+}
+.material-kit .mk-header > .mk-action { flex: 0 0 auto; }
+.material-kit :is(h1, h2, h3, .tile-name, .item-name, .dossier-name, .row-title) {
+  font-family: var(--mk-title-font);
+  font-weight: var(--mk-title-weight);
+}
+.material-kit .mk-header .mark {
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-pin);
+  background: var(--mk-accent);
+  color: var(--mk-accent-text);
+  box-shadow: var(--mk-control-line);
+}
+.material-kit[data-fit-desk="shopping"] .mk-header h1 { margin-inline-end: auto; }
+
+.material-kit :is(.segments, .desk-nav, .desk-views, .chapter-nav, .tab-bar) {
+  border-color: var(--mk-border);
+  border-radius: var(--mk-frame);
+}
+.material-kit :is(.segments, .desk-nav, .desk-views, .chapter-nav, .tab-bar) button {
+  min-height: 44px;
+  border-radius: var(--mk-control);
+}
+.material-kit :is(.segments, .desk-nav, .desk-views, .chapter-nav, .tab-bar) button:not(:is([aria-current], [aria-selected="true"], [aria-pressed="true"])) {
+  border-color: transparent;
+  color: var(--mk-text);
+}
+.material-kit :is(button[aria-pressed="true"], button[aria-current], button[aria-selected="true"]) {
+  position: relative;
+  border-color: var(--mk-accent);
+  background: var(--mk-accent);
+  color: var(--mk-accent-text);
+  box-shadow: var(--mk-control-line);
+}
+.material-kit :is(button[aria-pressed="true"], button[aria-current], button[aria-selected="true"])::after {
+  content: "";
+  position: absolute;
+  inset: auto .5rem 2px;
+  height: min(2px, var(--mk-header-line));
+  border-radius: var(--mk-pin);
+  background: var(--mk-rail);
+  pointer-events: none;
+}
+.material-kit .tile[aria-pressed="true"] :is(.tile-name, .tile-summary) { color: inherit; }
+.material-kit .dossier-status .position { color: var(--mk-muted); }
+
+.material-kit :is(.deck, .slide, .tile, .item-row, .queue-item, .dossier-label, .entry, .instruction, .remote-image, dialog) {
+  border-color: var(--mk-border);
+  border-radius: var(--mk-frame);
+  background-color: var(--mk-surface);
+  color: var(--mk-text);
+}
+.material-kit :is(.queue-item, .entry, .dossier-label) {
+  padding-inline: .65rem;
+}
+.material-kit :is(.queue-item + .queue-item, .entry + .entry) { margin-block-start: .45rem; }
+.material-kit :is(.action-row, .item-row, .dossier-label, .queue-item, .story-group, .entry) {
+  border-color: var(--fit-divider);
+}
+.material-kit :is(.deck, .item-row, .dossier-label) { box-shadow: var(--mk-control-line); }
+.material-kit :is(.action-row, .item-row):focus-within,
+.material-kit .queue-item:has(button[aria-expanded="true"]) {
+  border-color: var(--mk-accent);
+  box-shadow: inset 3px 0 var(--mk-accent), var(--mk-control-line);
+}
+.material-kit .story-group {
+  border-top: var(--mk-header-line) solid transparent;
+  border-image: var(--mk-rail) 1;
+}
+.material-kit :is(.meta, .article-meta, .tile-summary, .item-meta, .queue-time, .read-state) {
+  color: var(--mk-muted);
+}
+.material-kit .read-state.unread { color: var(--mk-accent); }
+
+.material-kit :is(.button, .primary, .secondary, .icon-button, .inline-add, .tile, .check-button, .close-button, input:not([type="checkbox"]), select, textarea),
+.material-kit .mk-header > .mk-action {
+  border-radius: var(--mk-control);
+}
+.material-kit :is(.button, .primary, .secondary, .icon-button, .inline-add, .tile, .close-button, input:not([type="checkbox"]), select, textarea),
+.material-kit :is(.segments, .desk-nav, .desk-views, .chapter-nav, .tab-bar) button {
+  box-shadow: var(--mk-control-line);
+}
+.material-kit :is(input:not([type="checkbox"]), select, textarea) {
+  border-color: var(--mk-border);
+  background: var(--mk-surface);
+  color: var(--mk-text);
+}
+.material-kit :is(input:not([type="checkbox"]), textarea)::placeholder { color: var(--mk-muted); }
+.material-kit :is(.primary, .button.short):not(.danger),
+.material-kit .mk-header > .mk-action {
+  border-color: var(--mk-accent);
+  background-color: var(--mk-accent);
+  color: var(--mk-accent-text);
+}
+.material-kit :is(.button, .primary, .secondary, .icon-button, .inline-add, .tile, .close-button):enabled:hover {
+  border-color: currentColor;
+}
+.material-kit :is(.primary, .button.short):not(.danger):enabled:hover,
+.material-kit :is(button[aria-pressed="true"], button[aria-current], button[aria-selected="true"]):enabled:hover {
+  background-color: var(--mk-accent);
+  color: var(--mk-accent-text);
+}
+.material-kit :is(.error, .form-error, .sheet-error) {
+  border-inline-start: 2px solid var(--mk-accent);
+  padding-inline-start: .4rem;
+  color: var(--mk-text);
+}
+.material-kit :is(.destructive, .danger-link) { color: var(--mk-text); }
+.material-kit :is(.danger, .button.danger):enabled,
+.material-kit :is(.danger, .button.danger):enabled:hover {
+  background: var(--mk-text);
+  border-color: var(--mk-text);
+  color: var(--mk-bg);
+}
+.material-kit .urgency[data-level="normal"],
+.material-kit .urgency[data-level="soon"],
+.material-kit .urgency[data-level="urgent"] {
+  background: var(--mk-bg);
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-pin);
+  color: var(--mk-text);
+}
+.material-kit :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--mk-text);
+  outline-offset: 3px;
+}
+.material-kit button:enabled:active {
+  box-shadow: var(--mk-pressed-line);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .material-kit :is(.button, .primary, .secondary, .tile, .inline-add) {
+    transition: box-shadow .14s ease, transform .1s ease;
+  }
+  .material-kit :is(.button, .primary, .secondary, .tile, .inline-add):enabled:active {
+    transform: translateY(1px);
+  }
+}
+
+/* Completion preserves the app's actual checkmark, state and accessible label. */
+.material-kit :is(.check-box, .check-button > span) { border-color: var(--mk-border); border-radius: var(--mk-pin); }
+.material-kit :is(.check-button[data-done="true"], .check-button[aria-checked="true"]) > span {
+  background: var(--mk-accent);
+  border-color: var(--mk-accent);
+  color: var(--mk-accent-text);
+}
+.material-kit :is(.check-button[data-done="false"], .check-button[aria-checked="false"]) > span {
+  display: grid;
+  place-items: center;
+  background: var(--mk-bg);
+  box-shadow: inset 0 1px 2px var(--mk-shadow);
+}
+.material-kit :is(.check-button[data-done="false"], .check-button[aria-checked="false"]) > span::before {
+  content: "";
+  grid-area: 1 / 1;
+  inline-size: .7rem;
+  aspect-ratio: 1;
+  background: var(--mk-accent);
+  clip-path: var(--mk-signal-mark);
+  rotate: var(--mk-mark-turn);
+}
+.material-kit :is(.check-button[data-done="false"], .check-button[aria-checked="false"]) > span > svg { grid-area: 1 / 1; }
+.material-kit .follow-list label:has(input:checked) { border-inline-start: 2px solid var(--mk-accent); padding-inline-start: .35rem; }
+.material-kit dialog { border: 1px solid var(--mk-border); }
+.material-kit dialog::backdrop { background: #14151a9c; }
+
+@media (forced-colors: active) {
+  .material-kit :is(button[aria-pressed="true"], button[aria-current], button[aria-selected="true"]) { outline: 2px solid Highlight; outline-offset: -3px; }
+  .material-kit :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }
+}

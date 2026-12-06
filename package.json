@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=22.13" },
-  "scripts": { "start": "node runtime/local.mjs", "build": "node build.mjs" }
+  "scripts": { "start": "node runtime/local.mjs", "build": "node build.mjs", "fit": "node fit.mjs" }
 }

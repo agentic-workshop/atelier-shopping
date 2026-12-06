@@ -24,7 +24,20 @@ Suggested task instruction: “Read the connected private desk and follow its sa
 
 After you clone a reviewed, pinned revision of this standalone repository, run `npm start` to exercise the synthetic phone workflow. Run `npm run build` from this directory to build the Worker. The repository includes the runtime; there is no workspace preparation step inside a standalone clone.
 
-Read the guest's staged style and pilot briefs. Use the chosen swatch recipe to shape live controls: bring its material to the thumb target, its light to the selected edge and its motif to the action state. Keep the single primary task comfortable in 320–430 px portrait. Apply the guest's surface and palette to this app's symbol: a checked box for Actions, spiral notepad for Shopping, folio for Briefing or flask for Research. Supply a favicon, opaque 180 px Apple touch icon, and 192 / 512 px install and maskable assets at the paths used by the HTML and manifest. Check the symbol at favicon size and on the actual Home Screen.
+Read the guest's staged style and pilot briefs. From this standalone repository, list the reviewed Sommelier recipes and apply the guest's primary swatch and any selected override IDs.
+
+```sh
+npm run fit -- --list
+npm run fit -- --base 27 --palette 02 --surface 03 --light 02 --motif 01
+npm start
+npm run build
+```
+
+For a single swatch, use `npm run fit -- --base 27`. IDs `01` through `50` can fill any slot. Each omitted axis takes the specified base. Apply a revised fit by passing its complete set of overrides. The command saves the five IDs in `material-fit.json`, sets the base construction on `public/index.html`, and writes `public/materials/fit.css`. Review these changes together. The build reads the saved selection. Both preview and build use the checked-in `public/materials/material-kits.css` and adapter without a network fetch.
+
+The base supplies heading typography, control construction and default effects. `--palette` sets its nine measured color roles. `--surface` imports texture, plate and cut profile. `--light` casts the chosen recipe's highlight and detail through its construction family's lighting gradient for the seam and control rims. `--motif` sets the decorative cut, position, rotation and state marker. Check the working nav, selection, completion, focus and action on a 320–430 px screen with representative data. Revise the actual desk components when the guest's fit or workflow calls for it.
+
+Apply the guest's surface and palette to this app's symbol, such as a checked box for Actions, spiral notepad for Shopping, folio for Briefing or flask for Research. Supply a favicon, opaque 180 px Apple touch icon, and 192 / 512 px install and maskable assets at the paths used by the HTML and manifest. Check the symbol at favicon size and on the actual Home Screen.
 
 If the approved ChatGPT Sites workflow supports and verifies owner-only access, use it to deliver the utility. On revision, update that same Site. Give the guest its verified link as soon as the first task works and ask what they would change. If private hosting is unavailable, explain the blocker in one sentence.
 
