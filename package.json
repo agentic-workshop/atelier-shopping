@@ -1,0 +1,7 @@
+{
+  "name": "continental-private-desk",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node runtime/local.mjs", "build": "node build.mjs" }
+}

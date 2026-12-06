@@ -1,0 +1,20 @@
+export const seeds = [
+  {id: "market-run", type: "list", mode: "trip", title: "Market run", tripId: "first-market-trip", order: 10},
+  {id: "pantry-top-up", type: "list", mode: "trip", title: "Pantry top-up", tripId: "first-pantry-trip", order: 20},
+  {id: "weekend", type: "list", mode: "trip", title: "Weekend", tripId: "first-weekend-trip", order: 30},
+  {id: "kitchen-wishlist", type: "list", mode: "wish", title: "Kitchen wishlist", order: 10},
+  {id: "rialto-market", type: "place", title: "Rialto Market", location: "Market hall · produce aisle", notes: "Fresh produce, bread and herbs.", order: 10},
+  {id: "alba-grocer", type: "place", title: "Alba Grocer", location: "Corner shop · main street", notes: "Everyday groceries and pantry staples.", order: 20},
+  {id: "ikea-au", type: "place", title: "IKEA Australia", url: "https://www.ikea.com/au/en/", order: 30},
+  {id: "teros", type: "place", title: "Teros", url: "https://teros.com.au/", order: 40},
+  {id: "market-sourdough", type: "item", listId: "market-run", placeId: "rialto-market", title: "Sourdough loaf", quantity: 1, unit: "loaf", order: 10},
+  {id: "market-lemons", type: "item", listId: "market-run", placeId: "rialto-market", title: "Lemons", quantity: 4, unit: "pieces", order: 20},
+  {id: "market-eggs", type: "item", listId: "market-run", placeId: "alba-grocer", title: "Eggs", quantity: 1, unit: "dozen", order: 30},
+  {id: "market-oat-milk", type: "item", listId: "market-run", placeId: "alba-grocer", title: "Oat milk", quantity: 1, unit: "carton (1 L)", notes: "Barista-style preferred.", order: 40},
+  {id: "market-basil", type: "item", listId: "market-run", placeId: "rialto-market", title: "Fresh basil", quantity: 1, unit: "bunch", order: 50},
+  {id: "pantry-olive-oil", type: "item", listId: "pantry-top-up", placeId: "alba-grocer", title: "Olive oil", quantity: 1, unit: "bottle", order: 10},
+  {id: "pantry-chickpeas", type: "item", listId: "pantry-top-up", placeId: "alba-grocer", title: "Chickpeas", quantity: 2, unit: "tins", checkedTripId: "first-pantry-trip", order: 20},
+  {id: "weekend-strawberries", type: "item", listId: "weekend", placeId: "rialto-market", title: "Strawberries", quantity: 2, unit: "punnets", order: 10},
+  {id: "wish-jug", type: "item", listId: "kitchen-wishlist", placeId: "ikea-au", title: "VARDAGEN measuring jug", quantity: 1, unit: "jug (1 L)", url: "https://www.ikea.com/au/en/p/vardagen-measuring-jug-glass-10323306/", order: 10},
+  {id: "wish-tumbler", type: "item", listId: "kitchen-wishlist", placeId: "teros", title: "KINTO travel tumbler", quantity: 1, unit: "tumbler (350 mL)", url: "https://teros.com.au/collections/drink-bottles/products/kintotraveltumbler350ml", order: 20}
+];

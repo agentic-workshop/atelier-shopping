@@ -1,0 +1,114 @@
+{
+  "kind": "shopping",
+  "title": "Shopping",
+  "description": "Private reusable shopping lists, wishlists, and a place directory. Keep quantities, sources and comments together.",
+  "fields": {
+    "type": {
+      "type": "string",
+      "immutable": true,
+      "enum": [
+        "list",
+        "place",
+        "item"
+      ],
+      "description": "Required record type: list, place or item. Keep stable once created."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Required guest-facing list name, place name or item name."
+    },
+    "mode": {
+      "type": "string",
+      "immutable": true,
+      "enum": [
+        "trip",
+        "wish"
+      ],
+      "description": "List only. trip for a reusable shopping list or wish for a wishlist. Keep stable once created."
+    },
+    "tripId": {
+      "type": "string",
+      "description": "Trip list only. Opaque nonempty identifier for the current trip. Start a new trip by setting a fresh value once. Retry with the same value."
+    },
+    "listId": {
+      "type": "string",
+      "description": "Item only. Stable ID of an active list. On a move, clear checkedTripId and acquired in the same update."
+    },
+    "placeId": {
+      "type": "string",
+      "description": "Optional item reference to an active place record. Use an empty string to unassign."
+    },
+    "quantity": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 9999,
+      "description": "Item only. Positive decimal number, 0.001 to 9999. Defaults to 1."
+    },
+    "unit": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "Optional item unit display, such as bottles, kg or carton (1 L)."
+    },
+    "checkedTripId": {
+      "type": "string",
+      "description": "Trip item only. Item is checked when this equals its current list tripId. Set an empty string to uncheck."
+    },
+    "acquired": {
+      "type": "boolean",
+      "description": "Wishlist item only. Boolean indicating that the guest has acquired this item."
+    },
+    "location": {
+      "type": "string",
+      "maxLength": 160,
+      "description": "Optional plain-text place location, address or directions."
+    },
+    "url": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Optional item product link or place website. Use an absolute, credential-free HTTPS URL. Check the source before suggesting a product link."
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1200,
+      "description": "Optional plain-text details. Add guest-facing updates via the separate comment operation."
+    },
+    "order": {
+      "type": "number",
+      "description": "Optional numeric display order. Lower comes first."
+    },
+    "comments": "Read-only in record updates. Use the comment operation so the runtime can attribute each message."
+  },
+  "references": [
+    {
+      "field": "listId",
+      "source": {
+        "type": "item"
+      },
+      "target": {
+        "type": "list"
+      },
+      "required": true
+    },
+    {
+      "field": "placeId",
+      "source": {
+        "type": "item"
+      },
+      "target": {
+        "type": "place"
+      }
+    }
+  ],
+  "workflow": [
+    "Read the existing records and resolve the guest's exact trip list, wishlist or place by title and ID. Ask when names collide. Reuse the guest's existing records where appropriate.",
+    "Create a list or place before referring to its ID. Use one record for each item. Update only the fields the guest asked to change.",
+    "For trip check-off, read the current list tripId and set only the item's checkedTripId to that value. For a new trip, change only the tripId once and reuse that value on a retry. Keep all item contents, places and comments.",
+    "Use product links from a verified supplier page. Share findings or substitution ideas as attributed comments. Leave purchase, stock confirmation and checkout with the guest.",
+    "For a list move, clear both check-off fields so the item begins unchecked in its destination. The guest can delete an empty list or an unassigned place in the app."
+  ],
+  "createRequired": [
+    "type"
+  ]
+}

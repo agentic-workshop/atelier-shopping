@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f5ec">
+  <meta name="apple-mobile-web-app-title" content="Shopping">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Reusable shopping lists, wishlists and useful places.">
+  <title>Shopping</title>
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-180.png" sizes="180x180">
+  <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to shopping</a>
+  <div class="shell">
+    <header class="masthead">
+      <span class="mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="1"/><path d="M7 2v4M11 2v4M15 2v4M19 2v4M7 10h10M7 13h10M7 16h7"/></svg></span>
+      <h1>Shopping</h1>
+      <button class="primary icon-button masthead-add" type="button" data-action="add" aria-label="Add to Shopping" disabled><span data-icon="plus" aria-hidden="true"></span></button>
+    </header>
+    <main id="content" tabindex="-1">
+      <p id="load-state" role="status">Opening your lists…</p>
+      <div id="shopping-workspace" hidden>
+        <div id="list-tiles"></div>
+        <div id="shopping-view"></div>
+      </div>
+    </main>
+    <p id="message" class="feedback" role="status" aria-live="polite"></p>
+    <nav class="tab-bar" aria-label="Shopping sections">
+      <button type="button" data-action="tab" data-tab="lists" aria-current="page" disabled><span data-icon="list" aria-hidden="true"></span>Lists</button>
+      <button type="button" data-action="tab" data-tab="wishlist" disabled><span data-icon="heart" aria-hidden="true"></span>Wishlist</button>
+      <button type="button" data-action="tab" data-tab="places" disabled><span data-icon="pin" aria-hidden="true"></span>Places</button>
+    </nav>
+  </div>
+  <dialog class="sheet" id="editor" aria-labelledby="editor-title"></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
