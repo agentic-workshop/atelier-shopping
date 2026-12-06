@@ -2,9 +2,22 @@
 
 Shopping keeps reusable trip lists, wishlists and useful places in one owner-only workspace. Add an item from the current list, tap its circle to check it off, or open its details to change quantity, list, place, link and notes. Swipe the tiles to switch lists or places. The same tiles work with a click, Tab and Enter, or Left, Right, Home and End. Choose **New trip** to clear the checkmarks and keep the same items and comments. A place shows the items assigned to it across lists. Open an item to leave or read a Guest or Dot comment.
 
-## Run privately
+## Commissioned use
 
-From the repository root, run `node reference-apps/tools/prepare.mjs --app shopping <private-output-directory>`, then run `npm start -- --port 4179` from the prepared Shopping directory. The preview binds to loopback and initializes synthetic fixtures. See the generated HOSTING.md for private Sites identity and runtime setup. The Site UI uses the owner session. An approved Dot connection uses the same store through the runtime tools. The starter includes a standalone manifest and its own iOS, Android and favicon artwork. Test installation and owner access on the intended HTTPS host and phones.
+Guests and their Dots may use and adapt this reference to build their own private ChatGPT Site. This statement does not grant an additional open-source license.
+
+## Run locally
+
+Clone the independent starter repository at a reviewed revision and use Node.js 22.13 or later. From the clone root:
+
+```sh
+npm start -- --port 4179
+```
+
+The preview runs on loopback, uses synthetic fixtures, and stores local data in `.data/desk.sqlite`. Open the printed URL, add a sample item, refresh, then restart the server and confirm the item persists. In another terminal, run `npm run build`. The build creates a Worker and D1 migration in `dist/`; it does not deploy or establish authentication. No external packages are required.
+
+
+For owner-private deployment, review [HOSTING.md](HOSTING.md) in the standalone package and verify authentication, persistence, Dot access and phone installation on the actual service and devices. Public source does not make an owner's Site or data public. Continue development in Codex Cloud by connecting the independent repository and using the same clone-root commands; review changes and deployment permissions before release.
 
 During an approved rehearsal, open the private HTTPS Site on the owner's phone. On iPhone, try Safari's **Add to Home Screen** with **Open as Web App** where offered. On Android, try Chrome's **Install** option. Use the browser's labelled home-screen shortcut if standalone installation is unavailable. Open the Shopping tile, save a sample item, close the app, reopen the tile and verify the same item appears. Check that a logged-out session requires sign-in.
 
