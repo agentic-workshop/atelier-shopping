@@ -20,11 +20,11 @@ After the live plugin test, find the Site's existing linked automations and reus
 
 Suggested task instruction: “Read the connected private desk and follow its saved workflow. Review open Dot-owned records. Keep within my approved scope. If a record has a new concrete result or blocker, append a brief comment with a stable operation ID derived from the item and the work performed. Reuse the same operation ID on retry. Preserve current values with version checks. Skip unchanged records. Bring decisions and new permission requests back to me.”
 
-## Use this starter for a Sommelier fitting
+## Use this starter for an Atelier fitting
 
 After you clone a reviewed, pinned revision of this standalone repository, run `npm start` to exercise the synthetic phone workflow. Run `npm run build` from this directory to build the Worker. The repository includes the runtime; there is no workspace preparation step inside a standalone clone.
 
-Read the guest's staged style and pilot briefs. From this standalone repository, list the reviewed Sommelier recipes and apply the guest's primary swatch and any selected override IDs.
+Read the guest's staged style and pilot briefs. From this standalone repository, list the reviewed Atelier recipes and apply the guest's primary swatch and any selected override IDs.
 
 ```sh
 npm run fit -- --list

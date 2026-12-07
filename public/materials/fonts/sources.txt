@@ -1,4 +1,4 @@
-Sommelier material typefaces
+Atelier material typefaces
 
 Each WOFF2 file is an unmodified upstream variable webfont. Local styles load
 the upright or italic file as needed. Each source grants redistribution under

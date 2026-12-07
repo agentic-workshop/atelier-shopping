@@ -7,7 +7,7 @@ const axes = ['palette', 'surface', 'light', 'motif'];
 const paletteKeys = ['bg', 'surface', 'text', 'muted', 'accent', 'accent-text', 'border', 'detail', 'highlight'];
 const surfaceKeys = ['texture', 'plate', 'profile'];
 const motifKeys = ['mark', 'signal-mark', 'mark-size', 'mark-position', 'mark-turn', 'pin'];
-const emptyFit = '/* Apply a Sommelier material with npm run fit -- --base NN. */\n';
+const emptyFit = '/* Apply an Atelier material with npm run fit -- --base NN. */\n';
 
 function declarations(rule) {
   return Object.fromEntries(
@@ -26,13 +26,13 @@ function readKits(css) {
     const [, family, , familyBody] = familyRule;
     kits.set(id, { label, family, tokens: { ...defaults, ...declarations(familyBody), ...declarations(body) } });
   }
-  if (kits.size !== 50) throw new Error('Expected the 50 reviewed Sommelier material kits.');
+  if (kits.size !== 50) throw new Error('Expected the 50 reviewed Atelier material kits.');
   return kits;
 }
 
 function swatchId(value) {
   if (!/^\d{1,2}$/.test(String(value)) || Number(value) < 1 || Number(value) > 50) {
-    throw new Error(`Choose a Sommelier swatch ID from 01 to 50. Received ${JSON.stringify(value)}.`);
+    throw new Error(`Choose an Atelier swatch ID from 01 to 50. Received ${JSON.stringify(value)}.`);
   }
   return String(value).padStart(2, '0');
 }
@@ -131,7 +131,7 @@ if (process.argv[1] && resolve(process.argv[1]) === scriptPath) {
       if (!values.base) throw new Error('Use npm run fit -- --base NN [--palette NN] [--surface NN] [--light NN] [--motif NN], or --list.');
       const configured = materialFit(values);
       await applyMaterialFit(root, configured);
-      console.log(`Applied Sommelier material ${configured.base}. Saved material-fit.json and public/materials/fit.css.`);
+      console.log(`Applied Atelier material ${configured.base}. Saved material-fit.json and public/materials/fit.css.`);
     }
   } catch (error) {
     console.error(error.message);
