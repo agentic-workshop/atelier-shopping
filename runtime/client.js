@@ -5,9 +5,18 @@ async function accepted(response) {
   if (!response.ok || !payload) {
     const error = new Error(payload?.message || 'The desk is unavailable. Try again.');
     error.status = response.status;
+    error.confirmedRejection = response.status >= 400 && response.status < 500
+      && typeof payload?.message === 'string';
     throw error;
   }
   return payload;
+}
+
+function submissionKey(action, args) {
+  return JSON.stringify([action, args], (_, value) => {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+    return Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]]));
+  });
 }
 
 export async function openDesk({kind, seeds = [], onChange = () => {}}) {
@@ -15,6 +24,7 @@ export async function openDesk({kind, seeds = [], onChange = () => {}}) {
   let tag;
   let refreshing;
   let closed = false;
+  const unconfirmed = new Map();
 
   async function read(notify = true) {
     const headers = tag ? {'If-None-Match': tag} : undefined;
@@ -47,10 +57,10 @@ export async function openDesk({kind, seeds = [], onChange = () => {}}) {
     return accepted(response);
   }
 
-  async function change(action, args) {
+  async function change(action, args, operationId = crypto.randomUUID()) {
     let result;
     try {
-      result = await send({action, operationId: crypto.randomUUID(), ...args});
+      result = await send({action, operationId, ...args});
     } catch (error) {
       if (error.status === 409 || error.status === 404) await refresh().catch(() => {});
       throw error;
@@ -60,18 +70,42 @@ export async function openDesk({kind, seeds = [], onChange = () => {}}) {
     return result.item;
   }
 
+  async function retryableChange(action, args) {
+    const key = submissionKey(action, args);
+    const pending = unconfirmed.get(key) ?? [];
+    const previous = pending.shift();
+    if (!pending.length) unconfirmed.delete(key);
+
+    // Claim one prior unconfirmed submission. Calls already in flight keep separate IDs.
+    const id = previous?.id ?? (action === 'create' && args.id === undefined ? crypto.randomUUID() : args.id);
+    const operationId = previous?.operationId ?? crypto.randomUUID();
+    try {
+      return await change(action, {...args, id}, operationId);
+    } catch (error) {
+      if (!closed && !error.confirmedRejection) {
+        const remaining = unconfirmed.get(key) ?? [];
+        remaining.push({id, operationId});
+        unconfirmed.set(key, remaining);
+      }
+      throw error;
+    }
+  }
+
   const desk = {
     get items() {
       return current.items;
     },
-    create(fields) {
-      return change('create', {id: crypto.randomUUID(), fields});
+    create(fields, {id, operationId} = {}) {
+      if (operationId !== undefined) {
+        return change('create', {id: id === undefined ? crypto.randomUUID() : id, fields}, operationId);
+      }
+      return retryableChange('create', {id, fields});
     },
     update(id, fields, expectedVersion = current.items.find(item => item.id === id)?.version) {
       return change('update', {id, fields, expectedVersion});
     },
     comment(id, text) {
-      return change('comment', {id, text});
+      return retryableChange('comment', {id, text});
     },
     remove(id, expectedVersion = current.items.find(item => item.id === id)?.version) {
       return change('remove', {id, expectedVersion});
@@ -79,6 +113,7 @@ export async function openDesk({kind, seeds = [], onChange = () => {}}) {
     refresh,
     close() {
       closed = true;
+      unconfirmed.clear();
       clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('online', onVisibility);
