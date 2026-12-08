@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "name": "Graphite Passage",
+    "image": "assets/01-graphite-passage.webp",
+    "sha256": "3c2f239b05e0e09ff7d1a8a59603e07ab146ff3ac3a177a423799341bbcf0bcf"
+  },
+  {
+    "id": 2,
+    "name": "Porcelain Daylight",
+    "image": "assets/02-porcelain-daylight.webp",
+    "sha256": "7122416c873b444dc834bbd797600ec7c9daef7bd807c183ee17b93a5a02d0ec"
+  },
+  {
+    "id": 3,
+    "name": "Plum Magnolia",
+    "image": "assets/03-plum-magnolia.webp",
+    "sha256": "4b14a920280f806ce7d2b5c116a61e171478dcf6f4884cdd89290447ca75daab"
+  },
+  {
+    "id": 4,
+    "name": "Prismatic Offset",
+    "image": "assets/04-prismatic-offset.webp",
+    "sha256": "4337288b195c83290fd16e40040dd6cc54b1266359d3f30d36e7ba950bb9e0a0"
+  },
+  {
+    "id": 5,
+    "name": "Petrol Seam",
+    "image": "assets/05-petrol-seam.webp",
+    "sha256": "56c39d5a572e1860298487619174aa43951325f445cb7c36dca8f72a7f08b770"
+  },
+  {
+    "id": 6,
+    "name": "Mulberry Fold",
+    "image": "assets/06-mulberry-fold.webp",
+    "sha256": "c7c39b08f9a51396578214ef4a51daab840e0e20f8756ff574b008b35f6c5f13"
+  },
+  {
+    "id": 7,
+    "name": "Camellia in Chalk",
+    "image": "assets/07-camellia-in-chalk.webp",
+    "sha256": "dc7ab8bbc2e7cb0d051ad0d3043b09fcd0efb016ebfc08467775206b254adae0"
+  },
+  {
+    "id": 8,
+    "name": "White Fault",
+    "image": "assets/08-white-fault.webp",
+    "sha256": "b5f74e6a2a5be409674cb534f5cfda844c551dc9b7768e42af34c69c056226ef"
+  },
+  {
+    "id": 9,
+    "name": "Mercury Caustic",
+    "image": "assets/09-mercury-caustic.webp",
+    "sha256": "e7a6334717d747c40af634c30e1a70d1cbc6f67664d253c76d40a7cf5673e2e8"
+  },
+  {
+    "id": 10,
+    "name": "Cobalt Window",
+    "image": "assets/10-cobalt-window.webp",
+    "sha256": "54d8b41e178d1bd39d966c08c99bc6ae01fab6c346ca3cfa98e39798fe502a60"
+  },
+  {
+    "id": 11,
+    "name": "Basalt Lantern",
+    "image": "assets/11-basalt-lantern.webp",
+    "sha256": "44f161812b487b2a16b1eba8cc9f0e51e91d302448e17f3b69a2c3ff7755d3f8"
+  },
+  {
+    "id": 12,
+    "name": "Parchment Press",
+    "image": "assets/12-parchment-press.webp",
+    "sha256": "bd2325bbda3d00c766d835ea42d5a2f2c59aabf411f64a75446ae94597183273"
+  },
+  {
+    "id": 13,
+    "name": "Iris Slip",
+    "image": "assets/13-iris-slip.webp",
+    "sha256": "f81da9499329d4525e6e3e654b92998f602c62e6f80daefaff9247e8b484569e"
+  },
+  {
+    "id": 14,
+    "name": "Chalklight Route",
+    "image": "assets/14-chalklight-route.webp",
+    "sha256": "a1c2de81955e57262c27cbab275045fa8ecda5e2f69ae306907bca095334147d"
+  },
+  {
+    "id": 15,
+    "name": "Zircon Index",
+    "image": "assets/15-zircon-index.webp",
+    "sha256": "140e7e58f2fadecabed85bdc217cb1d8edc0d4e4d3bf7d6ce467c2ecded36efd"
+  },
+  {
+    "id": 16,
+    "name": "Vermilion Hinge",
+    "image": "assets/16-vermilion-hinge.webp",
+    "sha256": "c927298cd691c26f561f4cf9759c59722aff3bb5854defbe59832b55a9225a01"
+  },
+  {
+    "id": 17,
+    "name": "Salt at Low Tide",
+    "image": "assets/17-salt-at-low-tide.webp",
+    "sha256": "334c6ba3368250992826e2c1ba100205ba1ee5a64e496481b2381a6a29f9d53d"
+  },
+  {
+    "id": 18,
+    "name": "Saffron Hem",
+    "image": "assets/18-saffron-hem.webp",
+    "sha256": "73a99a1e33f2bf81683505d771a477369a580e23704d813867ab65d34b46e9c9"
+  },
+  {
+    "id": 19,
+    "name": "Hellebore Shade",
+    "image": "assets/19-hellebore-shade.webp",
+    "sha256": "b4b08adc9744c5ac53453c575a181f43d15f2e80a8c090faf301b7732d2454a0"
+  },
+  {
+    "id": 20,
+    "name": "Split Periscope",
+    "image": "assets/20-split-periscope.webp",
+    "sha256": "4b0e82bd50e176746ee6f30586e704ac6e7a60b3383d7c7a5700272f9f4ad669"
+  },
+  {
+    "id": 21,
+    "name": "Blue Spiral Cut",
+    "image": "assets/21-blue-spiral-cut.webp",
+    "sha256": "ce8004a92f9a463292b8ec7f86b611894559fc58234b1605302cd9aff700603d"
+  },
+  {
+    "id": 22,
+    "name": "Apricot Afterimage",
+    "image": "assets/22-apricot-afterimage.webp",
+    "sha256": "1eeb5092d9de2882df0fe09507e08ca71ec205c587b2386c47d5a9ff46be8269"
+  },
+  {
+    "id": 23,
+    "name": "Nephrite Chamber",
+    "image": "assets/23-nephrite-chamber.webp",
+    "sha256": "3da8358eb2c4bc995e136044d6462faaa53979a276c5466269827a4d5cbb30ef"
+  },
+  {
+    "id": 24,
+    "name": "Raspberry Seam",
+    "image": "assets/24-raspberry-seam.webp",
+    "sha256": "94dd826641966a161453befdff9156684ddc6527343f7011695d586c4fb85745"
+  },
+  {
+    "id": 25,
+    "name": "Craspedia Shadow",
+    "image": "assets/25-craspedia-shadow.webp",
+    "sha256": "36ac236656c1a864b7b277c27881c8160a97a1c58e3a34a333ddb57caae9e294"
+  },
+  {
+    "id": 26,
+    "name": "Rosewater Focus",
+    "image": "assets/26-rosewater-focus.webp",
+    "sha256": "71c7099f47096c7ccaed11cf4c9c4fe18ae8d5eb92dd800a894c0fd8e7884c93"
+  },
+  {
+    "id": 27,
+    "name": "Copper Membrane",
+    "image": "assets/27-copper-membrane.webp",
+    "sha256": "def7ccbb8a28c3634ae61ce9e615a7ac849418d1f2d8bc978afcbef2d611e8a3"
+  },
+  {
+    "id": 28,
+    "name": "Citron Deflection",
+    "image": "assets/28-citron-deflection.webp",
+    "sha256": "f1b2a577fd5adebf8c2393179b8b0c705fa9f66dd40a11c949797c84eab4b3c5"
+  },
+  {
+    "id": 29,
+    "name": "Lapis Register",
+    "image": "assets/29-lapis-register.webp",
+    "sha256": "f4003ec35592a3f8782806322d453f65854dcb4328c72df3d25106311c2261d8"
+  },
+  {
+    "id": 30,
+    "name": "Juniper Saddle Stitch",
+    "image": "assets/30-juniper-saddle-stitch.webp",
+    "sha256": "524965e699bb684b832801128a493939316307cad5c26a67d59296206056055b"
+  },
+  {
+    "id": 31,
+    "name": "Calla Curve",
+    "image": "assets/31-calla-curve.webp",
+    "sha256": "2d526870cfa423d4ad1eccbf57f97f564dfac909c1e6a2740841b12d445d5f25"
+  },
+  {
+    "id": 32,
+    "name": "Polar Slip",
+    "image": "assets/32-polar-slip.webp",
+    "sha256": "7b73ef025664ffa3a9247eb0e3c3f26a14597fa645cefca04f0636c9d90baa7c"
+  },
+  {
+    "id": 33,
+    "name": "Oxide Vent",
+    "image": "assets/33-oxide-vent.webp",
+    "sha256": "3fcf761220695472e2bcc997b34df930a28ccd8c6a5381a85550b9df33ba3a99"
+  },
+  {
+    "id": 34,
+    "name": "Violet Echo",
+    "image": "assets/34-violet-echo.webp",
+    "sha256": "6b323a5e3621c7075abbf1ac10abb458c88d67979cad2f679f6e95160f3d860e"
+  },
+  {
+    "id": 35,
+    "name": "Red Dune Section",
+    "image": "assets/35-red-dune-section.webp",
+    "sha256": "41e9e15c140f5430e257dfff99d0e018b14c952437ff687b8dec38ea1d88a988"
+  },
+  {
+    "id": 36,
+    "name": "Ecru Tension",
+    "image": "assets/36-ecru-tension.webp",
+    "sha256": "9cd2d5f87cb3cec79eb66430588271760e746a7b3ee7520bb2a3376746495c51"
+  },
+  {
+    "id": 37,
+    "name": "Poppy Shadow Line",
+    "image": "assets/37-poppy-shadow-line.webp",
+    "sha256": "cc99a481e417d148026212b3e28dfcd3c6902ecc8d1f1d3238b650ff54920916"
+  },
+  {
+    "id": 38,
+    "name": "Honey Diffusion",
+    "image": "assets/38-honey-diffusion.webp",
+    "sha256": "e6dd659cdaa5cb122b05271ea7819a5fdef27e0841237cce129c2ac5835f1ccc"
+  },
+  {
+    "id": 39,
+    "name": "Ivory Lattice",
+    "image": "assets/39-ivory-lattice.webp",
+    "sha256": "f9422d931c4d84687f128edc867adaab7dfad194380283bf37eb6a6a956d0708"
+  },
+  {
+    "id": 40,
+    "name": "Lagoon Contrast",
+    "image": "assets/40-lagoon-contrast.webp",
+    "sha256": "4c8b1d5648585d2401fa3598a5b2be3209a5523a00b43d317bd587b1cb0dce3d"
+  },
+  {
+    "id": 41,
+    "name": "Feldspar Plane",
+    "image": "assets/41-feldspar-plane.webp",
+    "sha256": "7558657fdacc1073bacc316e087eb6e40317c4b5b5a0505ed25ce8e477fd2459"
+  },
+  {
+    "id": 42,
+    "name": "Lilac Pincord",
+    "image": "assets/42-lilac-pincord.webp",
+    "sha256": "8d8a06a3ddd6a9d69584d332147a042a4ed19020590128815c111f65736e6b43"
+  },
+  {
+    "id": 43,
+    "name": "Anthurium Lacquer",
+    "image": "assets/43-anthurium-lacquer.webp",
+    "sha256": "a7752c8a9552062c3ab17bf084c83c8e976221e74bf5b375f1002de77891130a"
+  },
+  {
+    "id": 44,
+    "name": "Fresnel Crescent",
+    "image": "assets/44-fresnel-crescent.webp",
+    "sha256": "9a51ad402a6e5014144515124e1c99163314d8634daae55050ae3acc05c94c8a"
+  },
+  {
+    "id": 45,
+    "name": "Sintered Tide",
+    "image": "assets/45-sintered-tide.webp",
+    "sha256": "973737ebfe31dc5bdb892081b51ee921315749ff83684187d41e0e921b8dac0b"
+  },
+  {
+    "id": 46,
+    "name": "Ruby Crossover",
+    "image": "assets/46-ruby-crossover.webp",
+    "sha256": "e84a60194d62f4e1de482eb54fe58051712e7a00b81e6797a051a6b54dd15d4a"
+  },
+  {
+    "id": 47,
+    "name": "Hyacinth Blue Hour",
+    "image": "assets/47-hyacinth-blue-hour.webp",
+    "sha256": "1268328760d8b080a2fbb8110a7d56167493b4ec1ae73967d953f1cb1a0b1b3c"
+  },
+  {
+    "id": 48,
+    "name": "Moiré Interval",
+    "image": "assets/48-moire-interval.webp",
+    "sha256": "9489559486029d44d6797f4191e3de5e5e4e6ada996b09f68fc96fa82fb28f18"
+  },
+  {
+    "id": 49,
+    "name": "Field Jig",
+    "image": "assets/49-field-jig.webp",
+    "sha256": "4afbabbaf60ce7ae9a4d54ea7fac8a7ffd3146ab1e170432d4be4ca14f517d09"
+  },
+  {
+    "id": 50,
+    "name": "Opal Turn",
+    "image": "assets/50-opal-turn.webp",
+    "sha256": "6f5ef9bea70125b92743e381b78e9912190ed9671e690eaf74255c93f4a9dc8a"
+  }
+]

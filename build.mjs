@@ -5,7 +5,8 @@ import { applyMaterialFit } from './fit.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(root, 'dist');
-await applyMaterialFit(root);
+const surface = await applyMaterialFit(root);
+const surfaceRoute = '/materials/surface';
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 const assets = {};
 async function walk(dir, prefix = '') {
@@ -14,6 +15,7 @@ async function walk(dir, prefix = '') {
   for (const entry of entries) {
     const path = join(dir, entry.name);
     const name = `${prefix}/${entry.name}`;
+    if (name === surfaceRoute) continue;
     if (entry.isDirectory()) await walk(path, name);
     else if (entry.isFile()) assets[name] = { contentType: mime[extname(entry.name).toLowerCase()] ?? 'application/octet-stream', data: (await readFile(path)).toString('base64') };
     else throw new Error(`Unsupported asset type: ${name}`);
@@ -21,6 +23,11 @@ async function walk(dir, prefix = '') {
 }
 const metadata = JSON.parse(await readFile(resolve(root, 'public/desk.json'), 'utf8'));
 await walk(resolve(root, 'public'));
+if (surface) {
+  const route = `${surfaceRoute}/${surface}`;
+  const image = await readFile(join(root, 'public', route));
+  assets[route] = {contentType: mime['.webp'], data: image.toString('base64')};
+}
 assets['/runtime/client.js'] = {contentType: mime['.js'], data: (await readFile(resolve(root, 'runtime/client.js'))).toString('base64')};
 await rm(dist, {recursive: true, force: true});
 await mkdir(resolve(dist, 'server'), {recursive: true});

@@ -273,3 +273,178 @@ html.material-kit[data-fit-desk="research"] {
   .material-kit :is(button[aria-pressed="true"], button[aria-current], button[aria-selected="true"]) { outline: 2px solid Highlight; outline-offset: -3px; }
   .material-kit :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }
 }
+
+/* Keep the selected artwork fixed behind the working surface. A modest edge
+   wash leaves the original material visible at the bottom and between rows. */
+html.material-kit[data-fit-surface] {
+  --fit-panel: color-mix(in srgb, var(--mk-surface) 84%, transparent);
+  --fit-reading: color-mix(in srgb, var(--mk-surface) 87%, transparent);
+  --fit-muted: color-mix(in srgb, var(--mk-muted) 43%, var(--mk-text));
+  --fit-link: color-mix(in srgb, var(--mk-accent) 62%, var(--mk-text));
+  --fit-edge: color-mix(in srgb, var(--mk-border) 64%, var(--mk-text));
+  --fit-halo: color-mix(in srgb, var(--mk-bg) 22%, transparent);
+  --muted: var(--fit-muted);
+  --dim: var(--fit-muted);
+}
+
+html.material-kit[data-fit-surface]::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: min(0px, var(--mk-artwork-rise, 0%)) 0 0;
+  background-color: var(--mk-bg);
+  background-image:
+    linear-gradient(var(--mk-artwork-angle, 116deg), var(--fit-halo), transparent 55%, var(--fit-halo)),
+    var(--mk-artwork-image, none);
+  background-position: center, var(--mk-artwork-crop, 50% 50%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+}
+
+@media (min-width: 48rem), (orientation: landscape) {
+  html.material-kit[data-fit-surface]::before {
+    inset: 0;
+    background-position: center, var(--mk-artwork-position, 50% 50%);
+  }
+}
+
+.material-kit[data-fit-surface] body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: transparent;
+}
+
+.material-kit[data-fit-surface]:is([data-fit-desk="actions"], [data-fit-desk="shopping"]) .shell {
+  background: transparent;
+  box-shadow: none;
+}
+
+.material-kit[data-fit-surface] .mk-header {
+  background: var(--fit-panel);
+  border-color: var(--fit-edge);
+}
+
+.material-kit[data-fit-surface] .mk-header > .mk-seam[hidden] { display: none !important; }
+
+.material-kit[data-fit-surface] .mk-header :is(.brand, .wordmark, h1) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.material-kit[data-fit-surface] :is(
+  .segments, .deck, .action-row, .tile:not([aria-pressed="true"]), .item-row,
+  .desk-nav, .queue-item, .dossier-label, .desk-controls
+) {
+  background-color: var(--fit-panel);
+}
+
+.material-kit[data-fit-surface] .slide { background: transparent; }
+
+.material-kit[data-fit-surface] :is(
+  .shell main > h1, .queue-page > h1, #connection, #load-state, .blank-state, .empty, .unfiled > p,
+  .selection-header, #shopping-view > h2, .place-details, .reading-toolbar, .story-nav,
+  .reading-footer, .finished-brief, .read-error
+) {
+  border-radius: var(--mk-frame);
+  background-color: var(--fit-panel);
+  padding-inline: .55rem;
+}
+
+.material-kit[data-fit-surface] :is(.shell main > h1, .queue-page > h1, #shopping-view > h2) {
+  width: fit-content;
+  max-width: 100%;
+  padding-block: .1em;
+}
+
+.material-kit[data-fit-surface] .connection { padding-block: .32rem; }
+
+.material-kit[data-fit-surface] :is(.action-row, .desk-controls) {
+  border-radius: var(--mk-frame);
+}
+
+.material-kit[data-fit-surface] .action-row + .action-row { margin-block-start: .25rem; }
+
+.material-kit[data-fit-surface] .desk-controls { padding-inline: .35rem; }
+
+.material-kit[data-fit-surface] :is(.story, .reading) {
+  padding: clamp(.6rem, 2.75vw, 1.35rem);
+  border: 1px solid var(--fit-divider);
+  border-radius: var(--mk-frame);
+  background: var(--fit-reading);
+}
+
+.material-kit[data-fit-surface] .reading .entry { background-color: transparent; }
+
+.material-kit[data-fit-surface] :is(.tab-bar, .chapter-nav, dialog) { background-color: var(--mk-surface); }
+
+.material-kit[data-fit-surface] :is(
+  main .button:not(.primary, .short, .danger), main .secondary:not([aria-pressed="true"]),
+  .dossier-nav .icon-button, .selection-header .text-button, .inline-add, #retry
+) {
+  border-color: var(--fit-edge);
+  background-color: var(--mk-surface);
+  color: var(--mk-text);
+}
+
+.material-kit[data-fit-surface] :is(
+  .check-button[data-done="false"] .check-box, .check-button[aria-checked="false"] > span,
+  input:not([type="checkbox"]), select, textarea
+) {
+  border-color: var(--fit-edge);
+}
+
+.material-kit[data-fit-surface] .urgency[data-level] {
+  /* Keep narrow badges from bringing the motif outline into the letters. */
+  border-radius: var(--mk-control);
+}
+
+.material-kit[data-fit-surface] :is(
+  .meta, .article-meta, .item-meta, .queue-time, .read-state:not(.unread),
+  .tile:not([aria-pressed="true"]) .tile-summary, .dossier-status .position
+) {
+  color: var(--fit-muted);
+}
+
+.material-kit[data-fit-surface] :is(
+  .read-state.unread, .story-group .confidence, .link-button, .queue-remove,
+  .place-details .text-button, .reading a, .story a, .queue-detail a, .item-row a
+) {
+  color: var(--fit-link);
+}
+
+.material-kit[data-fit-surface][data-fit-desk="briefing"] .notice {
+  padding-inline: .55rem;
+  background-color: var(--fit-panel);
+  color: var(--fit-link);
+}
+
+.material-kit[data-fit-surface][data-fit-desk="research"] #connection { color: var(--fit-muted); }
+
+.material-kit[data-fit-surface] #editor-sync-status[data-issue] { color: var(--mk-text); }
+
+.material-kit[data-fit-surface] .feedback.error {
+  background-color: var(--mk-text);
+  color: var(--mk-bg);
+}
+
+.material-kit[data-fit-surface] :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: var(--mk-text);
+  box-shadow: 0 0 0 3px var(--mk-surface);
+}
+
+.material-kit[data-fit-surface] .chapter-nav .tab[aria-selected="true"]:focus-visible {
+  outline-color: var(--mk-accent-text);
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  html.material-kit[data-fit-surface] {
+    --fit-panel: var(--mk-surface);
+    --fit-reading: var(--mk-surface);
+  }
+}
+
+@media (forced-colors: active) {
+  html.material-kit[data-fit-surface]::before { display: none; }
+  .material-kit[data-fit-surface] :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline-color: Highlight; }
+}
