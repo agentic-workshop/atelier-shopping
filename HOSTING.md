@@ -32,7 +32,9 @@ Suggested task instruction: “Read the connected private desk and follow its sa
 
 After you clone a reviewed, pinned revision of this standalone repository, run `npm start` to exercise the synthetic phone workflow. Run `npm run build` from this directory to build the Worker. The repository includes the runtime; there is no workspace preparation step inside a standalone clone.
 
-Read the guest's staged style and pilot briefs. From this standalone repository, list the reviewed Atelier recipes and apply the guest's primary swatch and any selected override IDs.
+Read the guest's staged style and pilot briefs. Every themed build must use the selected surface's original bundled Atelier WebP as the working mobile background. The primary swatch supplies the image by default. Use the surface override when the guest chooses one. Palette changes affect colour independently.
+
+From this standalone repository, list the reviewed Atelier recipes and apply the guest's primary swatch and any selected override IDs. This example uses palette 02 and surface 03.
 
 ```sh
 npm run fit -- --list
@@ -43,9 +45,13 @@ npm run build
 
 For a single swatch, use `npm run fit -- --base 27`. IDs `01` through `50` can fill any slot. Each omitted axis takes the specified base. Apply a revised fit by passing its complete set of overrides. The command saves the five IDs in `material-fit.json`, sets the base construction and surface selection on `public/index.html`, and writes `public/materials/fit.css`. Review these changes together. The build reads the saved selection. Both preview and build use the checked-in `public/materials/material-kits.css`, adapter and artwork without a network fetch.
 
-The base supplies heading typography, control construction and default effects. `--palette` sets its nine measured color roles. `--surface` uses the chosen swatch's original Atelier WebP, reviewed mobile and desktop crop, texture, plate and cut profile. `--light` casts the chosen recipe's highlight and detail through its construction family's lighting gradient for the seam and control rims. `--motif` sets the decorative cut, position, rotation and state marker. Check the working nav, selection, completion, focus and action on a 320–430 px screen with representative data. Revise the actual desk components when the guest's fit or workflow calls for it.
+The base supplies heading typography, control construction and default effects. `--palette` sets its nine measured color roles. `--surface` supplies the original image, focal crop, texture, plate and cut profile. Keep the reviewed mobile and desktop crop positions, and use the scrim and panel tints to preserve readable text, controls and focus indicators. If the image fails to load, the fitted palette supplies the background. In forced-colors mode, use the system colours for the app surface and focus.
 
 `surface-sources/` contains all 50 reviewed WebPs and an index recording each original Atelier path and checksum. A fit verifies and copies the selected image to `public/materials/surface/` and removes the previous generated image. The Worker embeds the current fitted image only. A plain starter build has no swatch image. The existing version 1 selection remains valid and a rebuild regenerates its fitted image.
+
+Before delivery, open the working app at 320–430 px with representative synthetic data. Scroll through its normal content and confirm that the actual selected artwork remains visible below the toolbar. Check navigation, selection, completion, focus and the primary action for readability. Block the image and repeat the key checks, then check forced-colors mode separately.
+
+`--light` casts the chosen recipe's highlight and detail through its construction family's lighting gradient for the seam and control rims. `--motif` sets the decorative cut, position, rotation and state marker. Revise the actual desk components when the guest's fit or workflow calls for it.
 
 Apply the guest's surface and palette to this app's symbol, such as a checked box for Actions, spiral notepad for Shopping, folio for Briefing or flask for Research. Supply a favicon, opaque 180 px Apple touch icon, and 192 / 512 px install and maskable assets at the paths used by the HTML and manifest. Check the symbol at favicon size and on the actual Home Screen.
 

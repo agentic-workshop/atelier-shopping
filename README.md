@@ -6,6 +6,17 @@ Shopping keeps reusable trip lists, wishlists and useful places in one owner-onl
 
 Guests and their Dots may use and adapt this reference to build their own private ChatGPT Site. This statement does not grant an additional open-source license.
 
+## Fit the mobile surface
+
+Every themed build must use the chosen surface's original bundled Atelier WebP as the working mobile background. The primary swatch supplies the image by default. Use `--surface` for a surface override. Palette and surface can differ. This example keeps palette 02 and uses the original artwork from surface 03.
+
+```sh
+npm run fit -- --base 27 --palette 02 --surface 03
+npm start
+```
+
+On a phone-width screen with synthetic content, confirm the actual artwork stays visible below the toolbar as you scroll. Switch between lists, then scroll through the items. Check that list labels, quantities and checkmarks stay readable. Keep the reviewed focal crop and readability scrim. Check the fitted palette when the image fails and system colours in forced-colors mode. [Shared fit and hosting instructions](HOSTING.md#use-this-starter-for-an-atelier-fitting)
+
 ## Run locally
 
 Clone the independent starter repository at a reviewed revision and use Node.js 22.13 or later. From the clone root:
