@@ -490,6 +490,12 @@ h1, h2 { letter-spacing: -.052em; line-height: 1.03; }
 
 .editing-form { display: grid; gap: 12px; }
 
+.edit-feedback { color: var(--dim); font-size: .88rem; }
+.edit-status.error { color: var(--error); }
+.edit-conflicts { margin-block: 6px; padding-inline-start: 20px; overflow-wrap: anywhere; }
+.edit-recovery { display: flex; flex-wrap: wrap; gap: 8px; }
+.edit-recovery:has(button:not([hidden])) { margin-block-start: 8px; }
+
 .field {
   display: grid;
   gap: 4px;

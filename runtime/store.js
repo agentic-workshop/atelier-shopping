@@ -180,6 +180,8 @@ export function openStore(db, metadata, scope) {
     const signature = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
       byte => byte.toString(16).padStart(2, '0')).join('');
     for (let attempt = 0; attempt < 8; attempt++) {
+      const previous = await read();
+      // Read receipts after the state so a concurrent duplicate can be acknowledged before version validation.
       const receipt = action === 'seed' ? null : await db.prepare(selectReceipt).bind(scope, operationId).first();
       if (receipt) {
         if (receipt.signature !== signature) {
@@ -189,7 +191,6 @@ export function openStore(db, metadata, scope) {
         const current = await read();
         return {revision, item: current.items.find(item => item.id === itemId) ?? null, replayed: true};
       }
-      const previous = await read();
       if (action === 'seed' && previous.revision !== 0) {
         return {revision: previous.revision, item: null};
       }

@@ -1,4 +1,4 @@
-import {openDesk} from "./runtime/client.js";
+import {createAutosync, openDesk} from "./runtime/client.js";
 import {seeds} from "./seeds.js";
 
 const symbols = {
@@ -305,14 +305,25 @@ function commentRows(item) {
   }).join("") : `<li class="no-comments">${icon("comment")}No comments yet.</li>`;
 }
 
+const editFeedback = `
+  <div class="edit-feedback">
+    <p class="edit-status" role="status"></p>
+    <ul class="edit-conflicts" aria-label="Latest values" hidden></ul>
+    <div class="edit-recovery">
+      <button type="button" class="secondary" data-action="retry-edit" hidden>Retry</button>
+      <button type="button" class="secondary" data-action="discard-edit" hidden>Discard draft</button>
+      <button type="button" class="primary" data-action="keep-edit" hidden>Keep my changes</button>
+    </div>
+  </div>`;
+
 function openItem(item) {
   const list = get(item?.listId, "list") ?? (!item && current()?.type === "list" ? current() : null);
   if (!list && !item) return;
-  model = {kind: "item", record: item, destination: list?.id};
+  model = {kind: "item", record: item};
   const lists = sorted("list");
   const places = sorted("place");
   showSheet(item ? "Edit item" : "Add item", `
-    <form data-form="save" class="editing-form">
+    <form data-form="${item ? "edit" : "add"}" class="editing-form">
       ${input("Item", "title", item?.title, 'required maxlength="100"')}
       <div class="field-pair">
         ${input("Quantity", "quantity", item?.quantity ?? 1, 'type="number" inputmode="decimal" min="0.001" max="9999" step="any" required')}
@@ -322,7 +333,7 @@ function openItem(item) {
       ${selectField("List", "listId", list?.id, lists, "Choose a list", "required")}
       ${input("Product link", "url", item?.url, 'type="url" inputmode="url" placeholder="https://" maxlength="2000"')}
       ${textarea("Notes", "notes", item?.notes, 'rows="2" maxlength="1200"')}
-      <button type="submit" class="primary wide">Save</button>
+      ${item ? editFeedback : '<button type="submit" class="primary wide">Add</button>'}
     </form>
     ${item ? `<section class="comments" aria-labelledby="comment-title">
       <h3 id="comment-title" tabindex="-1">Comments</h3>
@@ -333,6 +344,7 @@ function openItem(item) {
         <button type="submit" class="primary">Post</button>
       </form>
     </section><button type="button" class="danger-link" data-action="remove" data-id="${escape(item.id)}">Delete item</button>` : ""}`, Boolean(item));
+  if (item) startEditing(model);
 }
 
 function openContainer(record) {
@@ -341,16 +353,18 @@ function openContainer(record) {
   const type = isPlace ? "place" : "list";
   const name = isPlace ? "place" : mode === "wish" ? "wishlist" : "list";
   model = {kind: "container", record, type, mode};
+  if (!record && !isPlace && mode === "trip") model.tripId = crypto.randomUUID();
   showSheet(`${record ? "Edit" : "New"} ${name}`, `
-    <form data-form="save" class="editing-form">
+    <form data-form="${record ? "edit" : "add"}" class="editing-form">
       ${input("Name", "title", record?.title, 'required maxlength="100"')}
       ${isPlace ? `
         ${input("Location", "location", record?.location, 'maxlength="160"')}
         ${input("Website", "url", record?.url, 'type="url" inputmode="url" placeholder="https://" maxlength="2000"')}
         ${textarea("Notes", "notes", record?.notes, 'rows="2" maxlength="1200"')}` : ""}
-      <button type="submit" class="primary wide">Save</button>
+      ${record ? editFeedback : '<button type="submit" class="primary wide">Add</button>'}
     </form>
     ${record ? `<button type="button" class="danger-link" data-action="remove" data-id="${escape(record.id)}">Delete ${name}</button>` : ""}`);
+  if (record) startEditing(model);
 }
 
 function applyChange(next) {
@@ -358,6 +372,7 @@ function applyChange(next) {
   records = next;
   if (!desk) return;
   render();
+  if (model?.sync) model.sync.observe(get(model.record.id, model.record.type));
   const commentList = byId("comments-list");
   if (commentList && model?.record) {
     commentList.innerHTML = commentRows(get(model.record.id, "item"));
@@ -401,53 +416,167 @@ function readInput(form, name) {
   return String(new FormData(form).get(name) ?? "").trim();
 }
 
-function readUrl(form) {
-  const raw = readInput(form, "url");
-  const url = safeUrl(raw);
-  if (raw && !url) throw new Error("Enter an HTTPS web address without sign-in details.");
-  return url;
-}
-
-function editVersion(record, fields) {
-  const latest = get(record.id, record.type);
-  if (!latest) throw new Error("This record was deleted. Close the form and choose another.");
-  const conflict = Object.keys(fields).some((key) =>
-    (latest[key] ?? "") !== (record[key] ?? "") && latest[key] !== fields[key]
-  );
-  if (conflict) throw new Error("These details changed while you were editing. Reopen the item to review the current values.");
-  return latest.version;
-}
-
-function saveFields(form, snapshot) {
-  const title = readInput(form, "title");
-  if (!title) throw new Error("Enter a name.");
-  const record = snapshot.record;
-  let fields;
-  if (snapshot.kind === "item") {
-    const listId = readInput(form, "listId");
-    const placeId = readInput(form, "placeId");
-    const quantity = Number(readInput(form, "quantity"));
-    if (!get(listId, "list")) throw new Error("Choose an available list.");
-    if (placeId && !get(placeId, "place")) throw new Error("Choose an available place.");
-    if (!Number.isFinite(quantity) || quantity < 0.001 || quantity > 9999) {
-      throw new Error("Enter a quantity from 0.001 to 9999.");
+function fieldValue(control) {
+  const raw = control.value.trim();
+  const invalid = (error) => ({value: raw, error});
+  switch (control.name) {
+    case "title":
+      if (!raw) return invalid("Enter a name.");
+      break;
+    case "listId":
+      if (!get(raw, "list")) return invalid("Choose an available list.");
+      break;
+    case "placeId":
+      if (raw && !get(raw, "place")) return invalid("Choose an available place.");
+      break;
+    case "quantity": {
+      const quantity = Number(raw);
+      if (control.validity.badInput || !Number.isFinite(quantity) || quantity < 0.001 || quantity > 9999) {
+        return invalid("Enter a quantity from 0.001 to 9999.");
+      }
+      return {value: quantity};
     }
-    fields = {title, listId, placeId, quantity, unit: readInput(form, "unit"), url: readUrl(form), notes: readInput(form, "notes")};
-    if (record && record.listId !== listId) Object.assign(fields, {checkedTripId: "", acquired: false});
-  } else if (snapshot.type === "place") {
-    fields = {title, location: readInput(form, "location"), url: readUrl(form), notes: readInput(form, "notes")};
-  } else {
-    fields = {title};
-    if (!record) {
-      fields.mode = snapshot.mode;
-      if (snapshot.mode === "trip") fields.tripId = crypto.randomUUID();
+    case "url": {
+      const url = safeUrl(raw);
+      if (raw && !url) return invalid("Enter an HTTPS web address without sign-in details.");
+      return {value: url};
     }
   }
-  if (!record) {
-    fields.type = snapshot.type ?? "item";
-    return fields;
+  return {value: raw};
+}
+
+function creationFields(form, snapshot) {
+  const fields = {type: snapshot.type ?? "item"};
+  for (const control of form.querySelectorAll("[name]")) {
+    const {value, error} = fieldValue(control);
+    if (error) throw new Error(error);
+    fields[control.name] = value;
   }
-  return Object.fromEntries(Object.entries(fields).filter(([key, value]) => (record[key] ?? "") !== value));
+  if (fields.type === "list") {
+    fields.mode = snapshot.mode;
+    if (snapshot.mode === "trip") fields.tripId = snapshot.tripId;
+  }
+  return fields;
+}
+
+function startEditing(snapshot) {
+  snapshot.sync = createAutosync({
+    desk,
+    item: snapshot.record,
+    onState: (state) => renderEdit(snapshot, state),
+  });
+}
+
+function refreshOptions(control, value, options, placeholder) {
+  const choices = [["", placeholder], ...options.map((record) => [record.id, record.title])];
+  if (value && !options.some((record) => record.id === value)) {
+    choices.push([value, control.name === "listId" ? "List unavailable" : "Place unavailable"]);
+  }
+  if (choices.length === control.options.length && choices.every(([id, label], i) =>
+    id === control.options[i].value && label === control.options[i].textContent)) return;
+  control.replaceChildren(...choices.map(([id, label]) => new Option(label, id)));
+  control.value = value;
+}
+
+function renderEdit(snapshot, state) {
+  if (model !== snapshot || !editor.open) return;
+  const {status, item, authoritative, dirty, conflicts, error} = state;
+  const form = editor.querySelector('[data-form="edit"]');
+  const controls = [...form.querySelectorAll("[name]")];
+  for (const control of controls) {
+    const field = control.name;
+    const hasDraft = dirty.includes(field);
+    control.disabled = status === "deleted" || (field === "listId" && status === "saving" && hasDraft);
+    const value = item?.[field] ?? (field === "quantity" ? 1 : "");
+    if (field === "listId") refreshOptions(control, value, sorted("list"), "Choose a list");
+    if (field === "placeId") refreshOptions(control, value, sorted("place"), "No place");
+    if (hasDraft || snapshot.composing === control) continue;
+    if (String(value) !== control.value && fieldValue(control).value !== value) control.value = value;
+  }
+  for (const control of editor.querySelectorAll('[data-form="comment"] button, [data-action="remove"]')) {
+    control.disabled = status === "deleted";
+  }
+  const validation = status === "invalid"
+    ? controls.filter((control) => dirty.includes(control.name)).map(fieldValue).find((field) => field.error)?.error
+    : "";
+  if (status !== snapshot.lastStatus) {
+    snapshot.saved = status === "saved" && snapshot.lastStatus === "saving";
+    snapshot.lastStatus = status;
+  }
+  const statusText = {
+    saved: snapshot.saved ? "Saved." : "",
+    pending: "Changes pending.",
+    saving: "Saving…",
+    invalid: snapshot.composing ? "Finish typing to sync." : validation || "Correct the draft before it can sync.",
+    error: `Changes unconfirmed. ${error?.message || "Try again."}`,
+    conflict: "These details changed elsewhere. Choose which version to keep.",
+    deleted: "This record was deleted elsewhere.",
+  };
+  const notice = form.querySelector(".edit-status");
+  notice.classList.toggle("error", ["invalid", "error", "conflict", "deleted"].includes(status));
+  if (notice.textContent !== statusText[status]) notice.textContent = statusText[status];
+  const latest = form.querySelector(".edit-conflicts");
+  latest.hidden = status !== "conflict";
+  if (!latest.hidden) {
+    latest.replaceChildren(...conflicts.map((field) => {
+      const line = document.createElement("li");
+      const control = controls.find((control) => control.name === field);
+      if (control) {
+        const value = authoritative[field];
+        const record = field === "listId" ? get(value, "list") : field === "placeId" ? get(value, "place") : null;
+        line.textContent = `Latest ${control.labels[0].textContent.toLowerCase()}: ${record?.title ?? (value || "Empty")}`;
+      } else {
+        line.textContent = "The item’s check-off state changed.";
+      }
+      return line;
+    }));
+  }
+  form.querySelector('[data-action="retry-edit"]').hidden = status !== "error";
+  form.querySelector('[data-action="keep-edit"]').hidden = status !== "conflict";
+  const discard = form.querySelector('[data-action="discard-edit"]');
+  discard.hidden = !dirty.length || !["invalid", "error", "conflict", "deleted"].includes(status);
+  discard.textContent = status === "conflict" ? "Use latest" : "Discard draft";
+
+  if (status === "saved" && snapshot.moveTo && item.listId === snapshot.moveTo) {
+    const destination = get(snapshot.moveTo, "list");
+    snapshot.moveTo = undefined;
+    if (destination && activeTab !== "places") {
+      activeTab = destination.mode === "wish" ? "wishlist" : "lists";
+      selected[activeTab] = destination.id;
+      render();
+    }
+  }
+}
+
+function updateField(event) {
+  const control = event.target;
+  if (!model?.sync || control.form?.dataset.form !== "edit" || event.isComposing) return;
+  model.composing = undefined;
+  const {name} = control;
+  const {value, error} = fieldValue(control);
+  const {sync} = model;
+  if (name !== "listId" || error) {
+    sync.set(name, value, {valid: !error});
+    return;
+  }
+  const item = sync.state.authoritative;
+  const moved = value !== item.listId;
+  model.moveTo = moved ? value : undefined;
+  sync.setFields({
+    listId: value,
+    checkedTripId: moved ? "" : item.checkedTripId,
+    acquired: moved ? false : item.acquired,
+  });
+}
+
+async function closeEditor() {
+  const snapshot = model;
+  const sync = snapshot?.sync;
+  if (sync && !(sync.state.status === "deleted" && !sync.state.dirty.length) && !await sync.flush()) {
+    if (model === snapshot) editor.querySelector(".edit-feedback").scrollIntoView({block: "nearest"});
+    return;
+  }
+  if (model === snapshot && editor.open) editor.close();
 }
 
 function confirmAction(action, id) {
@@ -518,27 +647,52 @@ document.addEventListener("click", async (event) => {
       break;
     }
     case "check": await checkItem(id); break;
-    case "reset":
-    case "remove": confirmAction(action, id); break;
+    case "reset": confirmAction(action, id); break;
+    case "remove": {
+      const snapshot = model;
+      if (await snapshot.sync.flush() && model === snapshot) {
+        confirmAction(action, id);
+        if (model !== snapshot) snapshot.sync.close();
+      }
+      break;
+    }
     case "confirm": await confirm(); break;
-    case "close": editor.close(); break;
+    case "retry-edit": await model.sync.retry(); break;
+    case "keep-edit": await model.sync.resolve("keep"); break;
+    case "discard-edit":
+      model.moveTo = undefined;
+      if (model.sync.state.status === "conflict") await model.sync.resolve("discard");
+      else editor.close();
+      break;
+    case "close": await closeEditor(); break;
   }
 });
 
 editor.addEventListener("cancel", (event) => {
-  if (pending) event.preventDefault();
+  if (pending || model?.sync) event.preventDefault();
+  if (!pending && model?.sync) void closeEditor();
 });
 
 editor.addEventListener("close", () => {
+  model?.sync?.close();
   model = null;
   const fallback = tiles.querySelector(".tile[aria-pressed='true']") ?? addButton;
   (findControl(editorTrigger) ?? fallback).focus({preventScroll: true});
   editorTrigger = undefined;
 });
 
+editor.addEventListener("input", updateField);
+editor.addEventListener("compositionstart", (event) => {
+  const control = event.target;
+  if (!model?.sync || control.form?.dataset.form !== "edit") return;
+  model.composing = control;
+  model.sync.set(control.name, control.value, {valid: false});
+});
+editor.addEventListener("compositionend", updateField);
+
 editor.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (pending || !model) return;
+  if (pending || !model || event.target.dataset.form === "edit") return;
   const form = event.target;
   const snapshot = model;
   const record = snapshot.record;
@@ -549,16 +703,12 @@ editor.addEventListener("submit", async (event) => {
     return;
   }
   try {
-    const fields = saveFields(form, snapshot);
-    const version = record ? editVersion(record, fields) : undefined;
+    const fields = creationFields(form, snapshot);
     let created;
-    const success = await change(async () => {
-      if (record && Object.keys(fields).length) await desk.update(record.id, fields, version);
-      if (!record) created = await desk.create(fields);
-    }, "Saved.");
+    const success = await change(async () => { created = await desk.create(fields); }, "Added.");
     if (success) {
       if (snapshot.kind === "container" && created?.id) select(created.id);
-      if (snapshot.kind === "item" && fields.listId && fields.listId !== record?.listId && activeTab !== "places") {
+      if (snapshot.kind === "item" && activeTab !== "places") {
         const destination = get(fields.listId, "list");
         if (destination) {
           activeTab = destination.mode === "wish" ? "wishlist" : "lists";
